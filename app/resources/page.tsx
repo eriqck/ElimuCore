@@ -4,7 +4,11 @@ import { MarketingEvent } from "@/components/marketing/marketing-event";
 import { ResourceCard } from "@/components/resources/resource-card";
 import { ResourceLibraryBrowser } from "@/components/resources/resource-library-browser";
 import { getCurrentMemberContext, hasPremiumAccess } from "@/lib/membership";
-import { listResources, normalizeResourceBrowseSlug } from "@/lib/resources";
+import {
+  getLibraryFilters,
+  listResources,
+  normalizeResourceBrowseSlug
+} from "@/lib/resources";
 import { getGradeLabel } from "@/lib/resource-filters";
 
 type ResourcesPageProps = {
@@ -132,8 +136,10 @@ export default async function ResourcesPage({
     );
   }
 
+  const libraryFilters = await getLibraryFilters();
+
   return (
-    <main className="min-h-screen bg-white px-4 py-5 sm:px-6 sm:py-8 lg:px-8">
+    <main className="min-h-screen bg-[#f4f7fc]">
       <MarketingEvent
         eventName="ViewContent"
         dedupeKey={`resources:view:${normalizedLevel ?? grade}:${subject || "all"}:${query}`}
@@ -161,18 +167,15 @@ export default async function ResourcesPage({
         searchTerm={searchTerm}
         category={category}
         level={level}
+        categories={libraryFilters.categories}
+        resultCount={resources.length}
       >
         {resources.length > 0 ? (
-          <section className="mt-12">
-            <h2 className="font-display text-2xl text-[#172a45]">
-              {gradeLabel} resources ({resources.length})
-            </h2>
-            <div className="mt-5 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-              {resources.map((resource) => (
-                <ResourceCard key={resource.slug} resource={resource} />
-              ))}
-            </div>
-          </section>
+          <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+            {resources.map((resource) => (
+              <ResourceCard key={resource.slug} resource={resource} />
+            ))}
+          </div>
         ) : null}
       </ResourceLibraryBrowser>
     </main>
