@@ -13,7 +13,7 @@ type LoginPageProps = {
 
 export const metadata: Metadata = {
   title: "Login",
-  description: "Login to ELimuCore.",
+  description: "Login to Kurevise.",
   robots: {
     index: false,
     follow: false
@@ -50,7 +50,7 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
         <form action="/auth/login" method="post" className="grid gap-5">
           <input type="hidden" name="next" value={next} />
 
-          <div className="border-b border-stone-300">
+          <div>
             <label htmlFor="email" className="sr-only">
               Email address
             </label>
@@ -60,11 +60,11 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
               type="email"
               placeholder="Email address"
               required
-              className="w-full border-0 bg-transparent px-1 py-3 text-base text-slate-900 outline-none placeholder:text-slate-400"
+              className="h-12 w-full rounded-lg border border-slate-200 bg-white px-4 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-[#2764f5] focus:ring-2 focus:ring-blue-100"
             />
           </div>
 
-          <div className="border-b border-stone-300">
+          <div>
             <label htmlFor="password" className="sr-only">
               Password
             </label>
@@ -74,14 +74,14 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
               type="password"
               placeholder="Password"
               required
-              className="w-full border-0 bg-transparent px-1 py-3 text-base text-slate-900 outline-none placeholder:text-slate-400"
+              className="h-12 w-full rounded-lg border border-slate-200 bg-white px-4 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-[#2764f5] focus:ring-2 focus:ring-blue-100"
             />
           </div>
 
           <div className="flex justify-end">
             <Link
               href="/forgot-password"
-              className="text-sm font-medium text-[#18b6cf] transition hover:text-[#1099af]"
+              className="text-sm font-semibold text-[#2764f5] transition hover:text-[#1d53d5]"
             >
               Forgot password?
             </Link>
@@ -89,7 +89,7 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
 
           <button
             type="submit"
-            className="mt-2 rounded-md bg-[#18b6cf] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#1099af]"
+            className="brand-button-primary mt-2 rounded-lg px-5 py-3 text-sm font-semibold text-white transition"
           >
             CONTINUE
           </button>
@@ -97,7 +97,7 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
 
         <Link
           href={`/signup?next=${encodeURIComponent(next)}`}
-          className="inline-flex items-center justify-center rounded-md bg-[#2ab249] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#23953d]"
+          className="brand-button-secondary inline-flex items-center justify-center rounded-lg px-5 py-3 text-sm font-semibold transition"
         >
           REGISTER AN ACCOUNT
         </Link>

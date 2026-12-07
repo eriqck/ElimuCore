@@ -111,7 +111,7 @@ export function FloatingChat({
     if (whatsappNumber) {
       links.push({
         href: `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
-          "Hello ELimuCore, I need help with membership, materials, or schemes."
+          "Hello Kurevise, I need help with membership, materials, or schemes."
         )}`,
         label: "WhatsApp us",
         accent:
@@ -122,7 +122,7 @@ export function FloatingChat({
     if (supportEmail) {
       links.push({
         href: `mailto:${supportEmail}?subject=${encodeURIComponent(
-          "ELimuCore Support"
+          "Kurevise Support"
         )}`,
         label: "Email support",
         accent:

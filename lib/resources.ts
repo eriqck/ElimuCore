@@ -84,18 +84,25 @@ const RESOURCE_BROWSE_CARD_CONFIGS: ResourceBrowseCardConfig[] = [
     aliases: ["pp1", "pp2", "pre primary"]
   },
   {
+    slug: "primary-school",
+    title: "Primary School",
+    subtitle: "Grade 1-6 materials",
+    levelSlugs: ["primary-school"],
+    aliases: ["grade 1", "grade 2", "grade 3", "grade 4", "grade 5", "grade 6"]
+  },
+  {
     slug: "junior-school",
     title: "Junior School",
-    subtitle: "Grade 1-9 materials",
-    levelSlugs: ["primary-school", "junior-school"],
-    aliases: ["primary-school", "grade 1", "grade 2", "grade 3", "grade 4", "grade 5", "grade 6", "grade 7", "grade 8", "grade 9"]
+    subtitle: "Grade 7-9 materials",
+    levelSlugs: ["junior-school"],
+    aliases: ["grade 7", "grade 8", "grade 9"]
   },
   {
     slug: "senior-school",
     title: "Senior School",
-    subtitle: "Grade 10 and revision materials",
+    subtitle: "Grade 10-12 and revision materials",
     levelSlugs: ["secondary-school"],
-    aliases: ["secondary-school", "grade 10", "form 3", "form 4", "kcse"]
+    aliases: ["secondary-school", "grade 10", "grade 11", "grade 12", "form 3", "form 4", "kcse"]
   },
   {
     slug: "ready-schemes",
@@ -153,7 +160,11 @@ function stripMigrationCopy(value: string | null | undefined) {
 }
 
 function getDisplayLevelTitle(levelSlug: string) {
-  if (levelSlug === "primary-school" || levelSlug === "junior-school") {
+  if (levelSlug === "primary-school") {
+    return "Primary School";
+  }
+
+  if (levelSlug === "junior-school") {
     return "Junior School";
   }
 
@@ -212,21 +223,29 @@ function getQueryHints(query?: string): ResourceQueryHints {
     levelSlugs = ["pre-primary"];
     reduced = reduced.replace(/\bpp\s*[12]\b|\bpre[\s-]?primary\b/gi, " ");
   } else if (
-    /\bgrade\s*([1-9])\b|\bclass\s*([1-9])\b|\bjunior school\b/i.test(reduced)
+    /\bgrade\s*([1-6])\b|\bclass\s*([1-6])\b/i.test(reduced)
   ) {
-    levelSlugs = ["primary-school", "junior-school"];
+    levelSlugs = ["primary-school"];
     reduced = reduced.replace(
-      /\bgrade\s*([1-9])\b|\bclass\s*([1-9])\b|\bjunior school\b/gi,
+      /\bgrade\s*([1-6])\b|\bclass\s*([1-6])\b/gi,
       " "
     );
   } else if (
-    /\bgrade\s*10\b|\bform\s*[34]\b|\bsenior school\b|\bsecondary school\b|\bkcse\b/i.test(
+    /\bgrade\s*([7-9])\b|\bclass\s*([7-9])\b|\bjunior school\b/i.test(reduced)
+  ) {
+    levelSlugs = ["junior-school"];
+    reduced = reduced.replace(
+      /\bgrade\s*([7-9])\b|\bclass\s*([7-9])\b|\bjunior school\b/gi,
+      " "
+    );
+  } else if (
+    /\bgrade\s*(?:10|11|12)\b|\bform\s*[34]\b|\bsenior school\b|\bsecondary school\b|\bkcse\b/i.test(
       reduced
     )
   ) {
     levelSlugs = ["secondary-school"];
     reduced = reduced.replace(
-      /\bgrade\s*10\b|\bform\s*[34]\b|\bsenior school\b|\bsecondary school\b|\bkcse\b/gi,
+      /\bgrade\s*(?:10|11|12)\b|\bform\s*[34]\b|\bsenior school\b|\bsecondary school\b|\bkcse\b/gi,
       " "
     );
   }

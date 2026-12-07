@@ -1,21 +1,21 @@
-export const siteName = "ELimuCore";
-export const siteAlternateNames = ["ElimuCore", "ELimu Core"];
+export const siteName = "Kurevise";
+export const siteAlternateNames = ["Kurevise"];
 
 export const siteUrl = (
   process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"
 ).replace(/\/+$/, "");
 
 export const siteDescription =
-  "ELimuCore helps teachers, parents, and learners in Kenya access schemes of work, assessments, revision materials, self-learning junior classes, and Scheme Bot tools in one place.";
+  "Kurevise helps teachers, parents, and learners in Kenya access schemes of work, assessments, revision materials, self-learning junior classes, and Scheme Bot tools in one place.";
 
 export const homePageTitle =
   "Learning Platform for Teachers, Parents & Learners";
 
 export const homePageDescription =
-  "ELimuCore gives teachers and parents in Kenya one place for schemes of work, assessments, revision materials, self-learning junior classes, and teacher Scheme Bot tools.";
+  "Kurevise gives teachers and parents in Kenya one place for schemes of work, assessments, revision materials, self-learning junior classes, and teacher Scheme Bot tools.";
 
 export const siteKeywords = [
-  "ELimuCore",
+  "Kurevise",
   "KCSE",
   "CBE",
   "teachers",
@@ -33,7 +33,7 @@ export const siteLogoUrl = `${siteUrl}/favicon.png`;
 
 export const primarySiteLinks = [
   {
-    name: "About ELimuCore",
+    name: "About Kurevise",
     url: `${siteUrl}/about`
   },
   {

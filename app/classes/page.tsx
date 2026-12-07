@@ -5,9 +5,9 @@ import { getLearningClasses } from "@/lib/learning";
 import { getCurrentMemberContext } from "@/lib/membership";
 
 export const metadata: Metadata = {
-  title: "Self-Learning Junior Classes",
+  title: "Kurevise Self-Learning Classes",
   description:
-    "Explore ELimuCore self-learning junior classes with fun lessons, instant practice, quizzes, and simple progress support for families and teachers."
+    "Explore Kurevise self-learning classes with guided lessons, practice, quizzes, and progress support."
 };
 
 type IconProps = {
@@ -101,10 +101,6 @@ function Icon({ name, className = "", size = 20 }: IconProps) {
   }
 }
 
-function Bubble({ className = "" }: { className?: string }) {
-  return <div className={`absolute rounded-full blur-sm ${className}`} />;
-}
-
 function sumLessons(
   topics: Array<{
     lessons: Array<unknown>;
@@ -145,20 +141,20 @@ export default async function ClassesPage() {
   const classCards = classes.map((item, index) => {
     const palette = [
       {
-        accent: "from-emerald-500 to-lime-400",
-        bg: "bg-emerald-50"
+        accent: "from-[#2764f5] to-[#00b6c8]",
+        bg: "bg-[#eef4ff]"
       },
       {
         accent: "from-amber-400 to-orange-400",
         bg: "bg-amber-50"
       },
       {
-        accent: "from-sky-400 to-cyan-400",
-        bg: "bg-sky-50"
+        accent: "from-[#00a9a4] to-[#43c7bd]",
+        bg: "bg-[#e7fbf8]"
       },
       {
-        accent: "from-fuchsia-500 to-pink-400",
-        bg: "bg-fuchsia-50"
+        accent: "from-[#8b1038] to-[#d54b70]",
+        bg: "bg-[#fff1f4]"
       }
     ][index % 4];
 
@@ -176,7 +172,7 @@ export default async function ClassesPage() {
   });
 
   return (
-    <main className="min-h-screen bg-[#fbfaf7] text-slate-950">
+    <main className="min-h-screen bg-white text-[#172a45]">
       <MarketingEvent
         eventName="ViewJuniorClass"
         dedupeKey="classes:index"
@@ -185,43 +181,38 @@ export default async function ClassesPage() {
           content_category: "junior_classes"
         }}
       />
-      <section className="relative overflow-hidden px-4 pb-14 pt-6 sm:px-5 sm:pt-10 lg:px-8 lg:pb-24 lg:pt-14">
-        <Bubble className="left-8 top-20 h-28 w-28 bg-emerald-300/60" />
-        <Bubble className="right-20 top-40 h-32 w-32 bg-amber-300/70" />
-        <Bubble className="bottom-10 left-1/2 h-28 w-28 bg-fuchsia-300/50" />
-
-        <div className="mx-auto grid max-w-7xl items-center gap-8 lg:grid-cols-[1.02fr_0.98fr] lg:gap-10">
+      <section className="bg-[linear-gradient(112deg,#eef5ff_0%,#fbfdff_54%,#fff8df_100%)] px-5 py-10 sm:px-7 sm:py-12 lg:px-10 lg:py-14">
+        <div className="mx-auto grid max-w-[1360px] items-center gap-8 lg:grid-cols-[0.88fr_1.12fr] lg:gap-12">
           <div className="relative order-2 z-10 lg:order-1">
-            <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-white px-4 py-2 text-sm font-black text-emerald-700 shadow-sm">
+            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#c6d6ff] bg-white/80 px-4 py-2 text-sm font-bold text-[#2764f5] shadow-sm">
               <Icon name="sparkles" size={16} /> Junior learning hub
             </div>
 
-            <h1 className="max-w-3xl text-4xl font-black leading-[0.95] tracking-[-0.06em] text-slate-950 sm:text-6xl lg:text-7xl">
-              Learn small.
-              <span className="block text-emerald-600">Grow fast.</span>
+            <h1 className="font-display max-w-3xl text-[clamp(2.5rem,5.4vw,4.7rem)] leading-[0.98] tracking-[-0.045em] text-[#172a45]">
+              Learn at your own pace.
             </h1>
 
-            <p className="mt-6 max-w-xl text-lg leading-8 text-slate-600">
+            <p className="mt-5 max-w-xl text-[15px] leading-7 text-slate-600 sm:text-base">
               Fun digital classes for early learners. Lessons, practice,
               quizzes, and progress in one clear path for children, teachers,
               and families.
             </p>
 
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <Link
                 href={primaryClass ? `/classes/${primaryClass.slug}` : "/classes"}
-                className="group rounded-full bg-emerald-500 px-7 py-4 text-center text-base font-black text-white shadow-2xl shadow-emerald-200 transition hover:-translate-y-1 hover:bg-emerald-600 sm:w-auto"
+                className="group inline-flex min-h-12 items-center justify-center rounded-lg bg-[#2764f5] px-5 py-3 text-center text-sm font-bold text-white shadow-[0_12px_24px_rgba(39,100,245,0.2)] transition hover:-translate-y-0.5 hover:bg-[#1d53d5] sm:w-auto"
               >
                 Open Grade 1 Math
                 <Icon
-                  name="play"
-                  className="ml-2 inline transition group-hover:translate-x-1"
-                  size={17}
+                  name="arrow"
+                  className="ml-3 transition group-hover:translate-x-1"
+                  size={16}
                 />
               </Link>
               <Link
                 href={memberContext.user ? "/account" : "/signup"}
-                className="rounded-full border border-slate-200 bg-white px-7 py-4 text-center text-base font-black text-slate-900 shadow-sm transition hover:-translate-y-1 hover:shadow-lg sm:w-auto"
+                className="inline-flex min-h-12 items-center justify-center rounded-lg border border-[#b8ccff] bg-white/70 px-4 py-3 text-center text-sm font-semibold text-[#245ee5] transition hover:bg-white sm:w-auto"
               >
                 {memberContext.user ? "View membership" : "Create account"}
               </Link>
@@ -235,10 +226,10 @@ export default async function ClassesPage() {
               ].map(([value, label]) => (
                 <div
                   key={label}
-                  className="rounded-[2rem] border border-slate-200 bg-white/80 p-5 shadow-sm backdrop-blur"
+                  className="rounded-xl border border-slate-200 bg-white/85 p-4 shadow-sm backdrop-blur sm:p-5"
                 >
-                  <p className="text-3xl font-black text-slate-950">{value}</p>
-                  <p className="mt-1 text-sm font-semibold text-slate-500">
+                  <p className="text-2xl font-bold text-[#172a45] sm:text-3xl">{value}</p>
+                  <p className="mt-1 text-xs font-medium text-slate-500 sm:text-sm">
                     {label}
                   </p>
                 </div>
@@ -247,26 +238,23 @@ export default async function ClassesPage() {
           </div>
 
           <div className="relative order-1 z-10 lg:order-2">
-            <div className="relative overflow-hidden rounded-[2rem] bg-slate-950 p-4 shadow-2xl shadow-emerald-100 sm:rounded-[3rem] sm:p-5">
-              <div className="absolute -right-16 -top-16 h-56 w-56 rounded-full bg-emerald-400/40 blur-3xl" />
-              <div className="absolute -bottom-20 -left-16 h-64 w-64 rounded-full bg-amber-400/30 blur-3xl" />
-
-              <div className="relative rounded-[1.6rem] bg-gradient-to-br from-emerald-400 via-emerald-500 to-green-600 p-5 text-white sm:rounded-[2.4rem] sm:p-6">
-                <div className="flex items-start justify-between gap-5">
+            <div className="relative overflow-hidden rounded-2xl border border-[#dce6f8] bg-white p-3 shadow-[0_22px_55px_rgba(23,42,69,0.12)] sm:rounded-[1.5rem] sm:p-5">
+              <div className="relative rounded-xl bg-[linear-gradient(135deg,#eaf2ff_0%,#f5fcfc_100%)] p-4 text-[#172a45] sm:rounded-2xl sm:p-6">
+                <div className="flex items-start justify-between gap-3 sm:gap-5">
                   <div>
-                    <p className="text-sm font-black uppercase tracking-[0.28em] text-white/70">
+                    <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#2764f5] sm:text-sm sm:tracking-[0.28em]">
                       Today&apos;s path
                     </p>
-                    <h2 className="mt-3 text-3xl font-black tracking-[-0.04em] sm:text-4xl">
+                    <h2 className="mt-2 text-2xl font-bold tracking-tight sm:mt-3 sm:text-4xl">
                       Numbers 1-10
                     </h2>
                   </div>
-                  <div className="grid h-14 w-14 place-items-center rounded-3xl bg-white/20 backdrop-blur sm:h-16 sm:w-16">
-                    <Icon name="trophy" size={30} />
+                  <div className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-white text-[#00a9a4] shadow-sm sm:h-16 sm:w-16 sm:rounded-3xl">
+                    <Icon name="trophy" size={26} />
                   </div>
                 </div>
 
-                <div className="mt-8 grid gap-3">
+                <div className="mt-5 grid gap-2 sm:mt-8 sm:gap-3">
                   {[
                     "Tiny lessons",
                     "Instant practice",
@@ -275,37 +263,37 @@ export default async function ClassesPage() {
                   ].map((feature, index) => (
                     <div
                       key={feature}
-                      className="flex items-center justify-between rounded-3xl bg-white/[0.16] p-4 ring-1 ring-white/20 backdrop-blur"
+                      className="flex min-w-0 items-center justify-between gap-3 rounded-xl border border-white bg-white/80 p-3 shadow-sm sm:rounded-2xl sm:p-4"
                     >
-                      <div className="flex items-center gap-3">
-                        <span className="grid h-9 w-9 place-items-center rounded-2xl bg-white text-emerald-600">
+                      <div className="flex min-w-0 items-center gap-3">
+                        <span className="grid h-8 w-8 shrink-0 place-items-center rounded-xl bg-[#e7fbf8] text-[#00a9a4] sm:h-9 sm:w-9">
                           <Icon name="check" size={18} />
                         </span>
-                        <span className="font-black">{feature}</span>
+                        <span className="truncate text-sm font-semibold sm:text-base">{feature}</span>
                       </div>
-                      <span className="text-sm font-black text-white/70">
+                      <span className="shrink-0 text-xs font-bold text-slate-400 sm:text-sm">
                         0{index + 1}
                       </span>
                     </div>
                   ))}
                 </div>
 
-                <div className="mt-8 rounded-[2rem] bg-white p-5 text-slate-950 shadow-xl">
+                <div className="mt-5 rounded-xl border border-slate-200 bg-white p-4 text-[#172a45] shadow-sm sm:mt-8 sm:rounded-2xl sm:p-5">
                   <div className="flex items-center justify-between">
                     <div>
                       <p className="text-sm font-bold text-slate-500">
                         Progress
                       </p>
-                      <p className="mt-1 text-2xl font-black">Beginner</p>
+                      <p className="mt-1 text-xl font-bold sm:text-2xl">Beginner</p>
                     </div>
-                    <div className="flex gap-1 text-amber-400">
+                    <div className="flex gap-1 text-[#f4a51c]">
                       {[1, 2, 3].map((i) => (
                         <Icon key={i} name="star" size={22} />
                       ))}
                     </div>
                   </div>
-                  <div className="mt-5 h-3 rounded-full bg-slate-100">
-                    <div className="h-3 w-[38%] rounded-full bg-emerald-500" />
+                  <div className="mt-4 h-3 rounded-full bg-slate-100">
+                    <div className="h-3 w-[38%] rounded-full bg-[#00a9a4]" />
                   </div>
                 </div>
               </div>
@@ -314,18 +302,18 @@ export default async function ClassesPage() {
         </div>
       </section>
 
-      <section className="px-4 pb-20 sm:px-5 lg:px-8">
-        <div className="mx-auto max-w-7xl">
+      <section className="px-5 pb-16 pt-10 sm:px-7 sm:pb-20 lg:px-10">
+        <div className="mx-auto max-w-[1360px]">
           <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
-              <p className="text-sm font-black uppercase tracking-[0.32em] text-emerald-600">
+              <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#2764f5]">
                 Browse classes
               </p>
-              <h2 className="mt-3 text-4xl font-black tracking-[-0.05em] text-slate-950">
+              <h2 className="font-display mt-3 text-3xl tracking-tight text-[#172a45] sm:text-4xl">
                 Choose a path.
               </h2>
             </div>
-            <span className="w-fit rounded-full bg-white px-5 py-3 text-sm font-black text-slate-800 shadow-sm ring-1 ring-slate-200">
+            <span className="w-fit rounded-lg border border-[#c6d6ff] bg-white px-4 py-3 text-sm font-semibold text-[#245ee5] shadow-sm">
               Self-learning junior classes
             </span>
           </div>
@@ -346,11 +334,7 @@ export default async function ClassesPage() {
                         {item.status}
                       </span>
                       {item.status === "Live" ? (
-                        <Icon
-                          name="play"
-                          size={19}
-                          className="text-emerald-600"
-                        />
+                        <Icon name="play" size={19} className="text-[#2764f5]" />
                       ) : (
                         <Icon
                           name="lock"
@@ -360,19 +344,19 @@ export default async function ClassesPage() {
                       )}
                     </div>
 
-                    <h3 className="text-2xl font-black tracking-[-0.03em] text-slate-950">
+                    <h3 className="font-display text-xl font-semibold tracking-tight text-[#172a45] sm:text-2xl">
                       {item.title}
                     </h3>
 
                     <div className="mt-8 grid grid-cols-2 gap-3">
-                      <div className="rounded-3xl bg-slate-50 p-4">
-                        <p className="text-2xl font-black">{item.topics}</p>
+                      <div className={`rounded-xl p-3 sm:rounded-2xl sm:p-4 ${item.bg}`}>
+                        <p className="text-2xl font-bold">{item.topics}</p>
                         <p className="text-sm font-semibold text-slate-500">
                           Topics
                         </p>
                       </div>
-                      <div className="rounded-3xl bg-slate-50 p-4">
-                        <p className="text-2xl font-black">{item.lessons}</p>
+                      <div className="rounded-xl bg-[#fff8e6] p-3 sm:rounded-2xl sm:p-4">
+                        <p className="text-2xl font-bold">{item.lessons}</p>
                         <p className="text-sm font-semibold text-slate-500">
                           Lessons
                         </p>
@@ -382,7 +366,7 @@ export default async function ClassesPage() {
                     <div
                       className={`mt-6 w-full rounded-full px-5 py-4 text-center text-sm font-black transition ${
                         item.status === "Live"
-                          ? "bg-emerald-500 text-white shadow-lg shadow-emerald-100 hover:bg-emerald-600"
+                          ? "bg-[#2764f5] text-white shadow-[0_10px_20px_rgba(39,100,245,0.18)] hover:bg-[#1d53d5]"
                           : "bg-slate-100 text-slate-500 hover:bg-slate-200"
                       }`}
                     >
@@ -392,8 +376,8 @@ export default async function ClassesPage() {
                 </>
               );
 
-              const commonClassName = `group relative overflow-hidden rounded-[2rem] border border-slate-200 bg-white p-5 shadow-sm transition duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-slate-200 sm:rounded-[2.5rem] sm:p-6 ${
-                index === 0 ? "ring-2 ring-emerald-200" : ""
+              const commonClassName = `group relative overflow-hidden rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-[0_12px_28px_rgba(23,42,69,0.08)] sm:rounded-2xl sm:p-6 ${
+                index === 0 ? "ring-2 ring-[#c6d6ff]" : ""
               }`;
 
               return item.available ? (

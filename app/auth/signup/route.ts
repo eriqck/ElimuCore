@@ -74,7 +74,7 @@ export async function POST(request: NextRequest) {
         eventName: "Lead",
         dedupeKey: `signup-lead:${Date.now()}`,
         payload: {
-          content_name: "ELimuCore account signup",
+          content_name: "Kurevise account signup",
           source: "signup_form"
         }
       },
@@ -82,7 +82,7 @@ export async function POST(request: NextRequest) {
         eventName: "CompleteRegistration",
         dedupeKey: `signup-complete:${Date.now()}`,
         payload: {
-          content_name: "ELimuCore account signup",
+          content_name: "Kurevise account signup",
           status: "confirmed"
         }
       }

@@ -75,7 +75,7 @@ export default async function ResourceDetailPage({
   };
 
   return (
-    <main className="min-h-screen px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
+    <main className="min-h-screen bg-[#f4f8ff] px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
       <MarketingEvent
         eventName="ViewContent"
         dedupeKey={`resource:${resource.slug}`}
@@ -87,9 +87,9 @@ export default async function ResourceDetailPage({
           access: resource.access.toLowerCase()
         }}
       />
-      <div className="mx-auto max-w-4xl rounded-[2rem] border border-white/60 surface-card p-5 sm:p-8 lg:p-12">
+      <div className="mx-auto max-w-4xl rounded-2xl border border-[#dce6f8] bg-white p-5 shadow-[0_18px_45px_rgba(23,42,69,0.07)] sm:p-8 lg:p-12">
         <div className="flex flex-wrap items-center justify-center gap-3 sm:justify-start">
-          <span className="rounded-full bg-rose-100 px-3 py-1 text-xs font-bold uppercase tracking-[0.2em] text-rose-900">
+          <span className="rounded-full bg-[#f0f5ff] px-3 py-1 text-xs font-bold uppercase tracking-[0.2em] text-[#245ee5]">
             {resource.level}
           </span>
           <span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-bold uppercase tracking-[0.2em] text-amber-700">
@@ -100,7 +100,7 @@ export default async function ResourceDetailPage({
           </span>
         </div>
 
-        <h1 className="font-display mt-6 text-center text-4xl font-black tracking-tight text-slate-900 sm:text-left sm:text-5xl">
+        <h1 className="font-display mt-6 break-words text-center text-3xl font-semibold tracking-tight text-[#172a45] sm:text-left sm:text-5xl">
           {resource.title}
         </h1>
         <p className="mt-5 text-center text-lg leading-8 text-slate-600 sm:text-left">
@@ -130,7 +130,7 @@ export default async function ResourceDetailPage({
           </div>
         </div>
 
-        <section className="mt-8 rounded-[2rem] border border-stone-200 bg-white/80 p-6 shadow-sm">
+        <section className="mt-8 rounded-xl border border-slate-200 bg-[#f8faff] p-5 shadow-sm sm:p-6">
           <div className="flex flex-col gap-3 text-center sm:flex-row sm:items-end sm:justify-between sm:text-left">
             <div>
               <h2 className="text-xl font-bold tracking-tight text-slate-900">
@@ -151,12 +151,12 @@ export default async function ResourceDetailPage({
               {resource.files.map((file) => (
                 <article
                   key={file.id}
-                  className="rounded-[1.5rem] border border-stone-200 bg-stone-50 p-5 transition hover:border-rose-700 hover:bg-rose-900 hover:text-white"
+                  className="rounded-xl border border-slate-200 bg-white p-5 transition hover:border-[#2764f5] hover:bg-[#19346e] hover:text-white"
                 >
                   <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                     <div className="text-center sm:text-left">
                       <div className="flex flex-wrap items-center justify-center gap-2 sm:justify-start">
-                        <span className="rounded-full bg-rose-100 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-rose-900">
+                        <span className="rounded-full bg-[#f0f5ff] px-3 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-[#245ee5]">
                           {formatFileKind(file)}
                         </span>
                         {file.fileSizeLabel ? (

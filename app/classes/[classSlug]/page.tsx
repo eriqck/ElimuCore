@@ -153,9 +153,9 @@ export default async function LearningClassPage({
 
   if (!learningClass.available) {
     return (
-      <main className="min-h-screen bg-[#fbfaf7] px-4 py-12 text-slate-950 sm:px-5 lg:px-8">
+      <main className="min-h-screen bg-white px-4 py-12 text-[#172a45] sm:px-5 lg:px-8">
         <div className="mx-auto max-w-4xl rounded-[2.5rem] border border-slate-200 bg-white p-8 shadow-sm">
-          <p className="text-sm font-black uppercase tracking-[0.32em] text-emerald-600">
+          <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#2764f5]">
             Coming soon
           </p>
           <h1 className="mt-4 text-4xl font-black tracking-[-0.05em] text-slate-950">
@@ -167,7 +167,7 @@ export default async function LearningClassPage({
           <div className="mt-8 flex flex-wrap gap-3">
             <Link
               href="/classes"
-              className="rounded-full bg-emerald-500 px-6 py-3 text-sm font-black text-white transition hover:bg-emerald-600"
+              className="rounded-lg bg-[#2764f5] px-6 py-3 text-sm font-bold text-white transition hover:bg-[#1d53d5]"
             >
               Back to junior classes
             </Link>
@@ -184,7 +184,7 @@ export default async function LearningClassPage({
   }
 
   return (
-    <main className="min-h-screen bg-[#fbfaf7] text-slate-950">
+    <main className="min-h-screen bg-white text-[#172a45]">
       <MarketingEvent
         eventName="ViewContent"
         dedupeKey={`class:${learningClass.slug}`}
@@ -196,19 +196,19 @@ export default async function LearningClassPage({
         }}
       />
       <section className="relative overflow-hidden px-4 pb-16 pt-8 sm:px-5 sm:pt-10 lg:px-8 lg:pb-24 lg:pt-14">
-        <Bubble className="left-8 top-20 h-28 w-28 bg-emerald-300/60" />
-        <Bubble className="right-20 top-40 h-32 w-32 bg-sky-300/70" />
+        <Bubble className="left-8 top-20 h-28 w-28 bg-[#2764f5]/15" />
+        <Bubble className="right-20 top-40 h-32 w-32 bg-[#00a9a4]/15" />
         <Bubble className="bottom-10 left-1/2 h-28 w-28 bg-amber-300/50" />
 
         <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-[1.02fr_0.98fr]">
           <div className="relative z-10">
-            <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-white px-4 py-2 text-sm font-black text-emerald-700 shadow-sm">
+            <div className="mb-7 inline-flex items-center gap-2 rounded-lg border border-[#c6d6ff] bg-white px-4 py-2 text-sm font-bold text-[#245ee5] shadow-sm">
               <Icon name="sparkles" size={16} /> Self-learning junior class
             </div>
 
-            <h1 className="max-w-3xl text-4xl font-black leading-[0.95] tracking-[-0.06em] text-slate-950 sm:text-6xl lg:text-7xl">
+            <h1 className="font-display max-w-3xl text-[clamp(2.5rem,5.4vw,4.7rem)] leading-[0.98] tracking-[-0.045em] text-[#172a45]">
               Start strong.
-              <span className="block text-emerald-600">
+              <span className="block italic text-[#2764f5]">
                 {learningClass.title}
               </span>
             </h1>
@@ -226,7 +226,7 @@ export default async function LearningClassPage({
                     ? `/classes/${learningClass.slug}/${primaryTopic.slug}`
                     : "/classes"
                 }
-                className="group rounded-full bg-emerald-500 px-7 py-4 text-center text-base font-black text-white shadow-2xl shadow-emerald-200 transition hover:-translate-y-1 hover:bg-emerald-600"
+                className="group inline-flex min-h-12 items-center justify-center rounded-lg bg-[#2764f5] px-5 py-3 text-center text-sm font-bold text-white shadow-[0_12px_24px_rgba(39,100,245,0.2)] transition hover:-translate-y-0.5 hover:bg-[#1d53d5]"
               >
                 Open first topic
                 <Icon
@@ -237,7 +237,7 @@ export default async function LearningClassPage({
               </Link>
               <Link
                 href={memberContext.user ? "/account" : "/signup"}
-                className="rounded-full border border-slate-200 bg-white px-7 py-4 text-center text-base font-black text-slate-900 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
+                className="inline-flex min-h-12 items-center justify-center rounded-lg border border-[#b8ccff] bg-white/80 px-4 py-3 text-center text-sm font-semibold text-[#245ee5] shadow-sm transition hover:bg-white"
               >
                 {memberContext.user ? "View membership" : "Create account"}
               </Link>
@@ -251,7 +251,7 @@ export default async function LearningClassPage({
               ].map(([value, label]) => (
                 <div
                   key={label}
-                  className="rounded-[2rem] border border-slate-200 bg-white/80 p-5 shadow-sm backdrop-blur"
+                  className="rounded-xl border border-slate-200 bg-white/85 p-4 shadow-sm backdrop-blur sm:p-5"
                 >
                   <p className="text-3xl font-black text-slate-950">{value}</p>
                   <p className="mt-1 text-sm font-semibold text-slate-500">
@@ -263,22 +263,22 @@ export default async function LearningClassPage({
           </div>
 
           <div className="relative z-10">
-            <div className="relative overflow-hidden rounded-[3rem] bg-slate-950 p-5 shadow-2xl shadow-emerald-100">
-              <div className="absolute -right-16 -top-16 h-56 w-56 rounded-full bg-emerald-400/40 blur-3xl" />
-              <div className="absolute -bottom-20 -left-16 h-64 w-64 rounded-full bg-sky-400/30 blur-3xl" />
+            <div className="relative overflow-hidden rounded-2xl border border-[#dce6f8] bg-white p-3 shadow-[0_22px_55px_rgba(23,42,69,0.12)] sm:rounded-[1.5rem] sm:p-5">
+              <div className="absolute -right-16 -top-16 h-56 w-56 rounded-full bg-[#2764f5]/15 blur-3xl" />
+              <div className="absolute -bottom-20 -left-16 h-64 w-64 rounded-full bg-[#00a9a4]/15 blur-3xl" />
 
-              <div className="relative rounded-[2.4rem] bg-gradient-to-br from-emerald-400 via-emerald-500 to-green-600 p-6 text-white">
+              <div className="relative rounded-xl bg-[linear-gradient(135deg,#eaf2ff_0%,#f5fcfc_100%)] p-4 text-[#172a45] sm:rounded-2xl sm:p-6">
                 <div className="flex items-start justify-between gap-5">
                   <div>
-                    <p className="text-sm font-black uppercase tracking-[0.28em] text-white/70">
+                    <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#2764f5] sm:text-sm sm:tracking-[0.28em]">
                       Inside this class
                     </p>
                     <h2 className="mt-3 text-4xl font-black tracking-[-0.04em]">
                       {primaryTopic?.title ?? "Learning path"}
                     </h2>
                   </div>
-                  <div className="grid h-16 w-16 place-items-center rounded-3xl bg-white/20 backdrop-blur">
-                    <Icon name="trophy" size={30} />
+                  <div className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-white text-[#00a9a4] shadow-sm sm:h-16 sm:w-16 sm:rounded-3xl">
+                    <Icon name="trophy" size={26} />
                   </div>
                 </div>
 
@@ -291,22 +291,22 @@ export default async function LearningClassPage({
                   ].map((feature, index) => (
                     <div
                       key={feature}
-                      className="flex items-center justify-between rounded-3xl bg-white/[0.16] p-4 ring-1 ring-white/20 backdrop-blur"
+                      className="flex items-center justify-between gap-3 rounded-xl border border-white bg-white/80 p-3 shadow-sm sm:rounded-2xl sm:p-4"
                     >
                       <div className="flex items-center gap-3">
-                        <span className="grid h-9 w-9 place-items-center rounded-2xl bg-white text-emerald-600">
+                        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[#e7fbf8] text-[#00a9a4]">
                           <Icon name="check" size={18} />
                         </span>
-                        <span className="font-black">{feature}</span>
+                        <span className="text-sm font-semibold sm:text-base">{feature}</span>
                       </div>
-                      <span className="text-sm font-black text-white/70">
+                      <span className="shrink-0 text-xs font-bold text-slate-400 sm:text-sm">
                         0{index + 1}
                       </span>
                     </div>
                   ))}
                 </div>
 
-                <div className="mt-8 rounded-[2rem] bg-white p-5 text-slate-950 shadow-xl">
+                <div className="mt-5 rounded-xl border border-slate-200 bg-white p-4 text-[#172a45] shadow-sm sm:mt-8 sm:rounded-2xl sm:p-5">
                   <div className="flex items-center justify-between">
                     <div>
                       <p className="text-sm font-bold text-slate-500">
@@ -316,14 +316,14 @@ export default async function LearningClassPage({
                         {hasPremium ? "Unlocked" : "Preview"}
                       </p>
                     </div>
-                    <div className="flex gap-1 text-amber-400">
+                    <div className="flex gap-1 text-[#f4a51c]">
                       {[1, 2, 3].map((i) => (
                         <Icon key={i} name="star" size={22} />
                       ))}
                     </div>
                   </div>
                   <div className="mt-5 h-3 rounded-full bg-slate-100">
-                    <div className="h-3 w-[48%] rounded-full bg-emerald-500" />
+                    <div className="h-3 w-[48%] rounded-full bg-[#00a9a4]" />
                   </div>
                   <p className="mt-4 text-sm font-semibold text-slate-600">
                     {freeLessons} free lesson{freeLessons === 1 ? "" : "s"} and{" "}
@@ -341,10 +341,10 @@ export default async function LearningClassPage({
         <div className="mx-auto max-w-7xl">
           <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
-              <p className="text-sm font-black uppercase tracking-[0.32em] text-emerald-600">
+              <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#2764f5]">
                 Topics
               </p>
-              <h2 className="mt-3 text-4xl font-black tracking-[-0.05em] text-slate-950">
+              <h2 className="font-display mt-3 text-3xl tracking-tight text-[#172a45] sm:text-4xl">
                 Open a topic.
               </h2>
             </div>
@@ -364,8 +364,8 @@ export default async function LearningClassPage({
                 (lesson) => lesson.access === "free"
               ).length;
               const accent = [
-                "from-emerald-500 to-lime-400",
-                "from-sky-400 to-cyan-400",
+                "from-[#2764f5] to-[#00b6c8]",
+                "from-[#00a9a4] to-[#43c7bd]",
                 "from-amber-400 to-orange-400",
                 "from-fuchsia-500 to-pink-400"
               ][index % 4];
@@ -375,7 +375,7 @@ export default async function LearningClassPage({
                   key={topic.slug}
                   href={`/classes/${learningClass.slug}/${topic.slug}`}
                   className={`group relative overflow-hidden rounded-[2.5rem] border border-slate-200 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-slate-200 ${
-                    index === 0 ? "ring-2 ring-emerald-200" : ""
+                    index === 0 ? "ring-2 ring-[#c6d6ff]" : ""
                   }`}
                 >
                   <div
@@ -392,11 +392,11 @@ export default async function LearningClassPage({
                       <Icon
                         name="play"
                         size={19}
-                        className="text-emerald-600"
+                        className="text-[#2764f5]"
                       />
                     </div>
 
-                    <h3 className="text-2xl font-black tracking-[-0.03em] text-slate-950">
+                    <h3 className="font-display text-xl font-semibold tracking-tight text-[#172a45] sm:text-2xl">
                       {topic.title}
                     </h3>
                     <p className="mt-4 text-sm leading-7 text-slate-600">
@@ -423,7 +423,7 @@ export default async function LearningClassPage({
                       {topicFreeLessons === 1 ? "" : "s"} in this topic
                     </p>
 
-                    <div className="mt-6 w-full rounded-full bg-emerald-500 px-5 py-4 text-center text-sm font-black text-white shadow-lg shadow-emerald-100 transition group-hover:bg-emerald-600">
+                    <div className="mt-6 w-full rounded-lg bg-[#2764f5] px-5 py-4 text-center text-sm font-bold text-white transition group-hover:bg-[#1d53d5]">
                       Open topic
                     </div>
                   </div>

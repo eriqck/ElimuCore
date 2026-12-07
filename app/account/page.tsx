@@ -31,8 +31,7 @@ type PaymentBadgeProps = {
 
 export const metadata: Metadata = {
   title: "My Account",
-  description:
-    "Manage your ELimuCore membership and premium learning access.",
+  description: "Your Kurevise account.",
   robots: {
     index: false,
     follow: false
@@ -55,7 +54,7 @@ function formatDate(value: string | null) {
 
 function SectionLabel({ children }: SectionLabelProps) {
   return (
-    <p className="text-xs font-bold uppercase tracking-[0.28em] text-emerald-600">
+    <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#2764f5]">
       {children}
     </p>
   );
@@ -84,9 +83,9 @@ function PlanCard({
     <article
       className={`w-full rounded-[1.75rem] border p-5 text-left transition ${
         active
-          ? "border-emerald-400 bg-emerald-50 shadow-[0_10px_24px_rgba(34,197,94,0.12)]"
+          ? "border-[#9ebaff] bg-[#f0f5ff] shadow-[0_10px_24px_rgba(39,100,245,0.12)]"
           : featured
-            ? "border-emerald-300 bg-emerald-50 shadow-[0_8px_20px_rgba(34,197,94,0.10)]"
+            ? "border-[#c6d6ff] bg-[#f7f9ff] shadow-[0_8px_20px_rgba(39,100,245,0.08)]"
             : "border-slate-200 bg-white hover:border-slate-300 hover:shadow-[0_8px_24px_rgba(15,23,42,0.06)]"
       }`}
     >
@@ -99,7 +98,7 @@ function PlanCard({
         </div>
 
         {active ? (
-          <span className="rounded-full bg-emerald-600 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.22em] text-white">
+          <span className="rounded-full bg-[#2764f5] px-3 py-1 text-[11px] font-bold uppercase tracking-[0.22em] text-white">
             Active
           </span>
         ) : featured ? (
@@ -140,7 +139,7 @@ function PlanAction({
 }) {
   const buttonClassName = `inline-flex w-full justify-center rounded-full px-4 py-2.5 text-sm font-semibold transition sm:w-auto ${
     featured
-      ? "bg-emerald-500 text-white hover:bg-emerald-600"
+      ? "bg-[#2764f5] text-white hover:bg-[#1d53d5]"
       : "bg-slate-100 text-slate-700 hover:bg-slate-200"
   }`;
 
@@ -160,7 +159,7 @@ function PlanAction({
       <span
         className={`rounded-full px-4 py-2 text-sm font-semibold ${
           activePlanSlug === planSlug
-            ? "bg-emerald-600 text-white"
+            ? "bg-[#2764f5] text-white"
             : "bg-slate-100 text-slate-500"
         }`}
       >
@@ -223,24 +222,21 @@ export default async function AccountPage({ searchParams }: AccountPageProps) {
   }));
 
   return (
-    <main className="min-h-screen bg-[#f8f8f6] px-4 py-8 text-slate-950 sm:px-5 sm:py-10 lg:px-8 lg:py-14">
+    <main className="min-h-screen bg-[#f4f8ff] px-4 py-8 text-[#172a45] sm:px-5 sm:py-10 lg:px-8 lg:py-14">
       <MarketingEvent
         eventName="ViewPricing"
         dedupeKey="account:view-pricing"
         payload={{
-          content_name: "ELimuCore membership plans",
+          content_name: "Kurevise membership plans",
           content_category: "membership"
         }}
       />
       <section className="mx-auto max-w-7xl">
         <div className="mb-8 max-w-3xl sm:mb-10">
           <SectionLabel>My Account</SectionLabel>
-          <h1 className="mt-3 text-4xl font-extrabold tracking-tight text-slate-950 sm:text-5xl">
-            Your ElimuCore account
+          <h1 className="font-display mt-3 text-3xl tracking-tight text-[#172a45] sm:text-5xl">
+            Your Kurevise account
           </h1>
-          <p className="mt-4 max-w-2xl text-base leading-8 text-slate-600">
-            Manage your membership and unlock premium learning resources.
-          </p>
         </div>
 
         {notice ? (
@@ -256,7 +252,7 @@ export default async function AccountPage({ searchParams }: AccountPageProps) {
                 <SectionLabel>
                   {memberContext.user ? "Your Profile" : "Account Access"}
                 </SectionLabel>
-                <h2 className="mt-3 text-2xl font-bold tracking-tight text-slate-950">
+                <h2 className="font-display mt-3 break-words text-2xl font-semibold tracking-tight text-[#172a45]">
                   {memberContext.user
                     ? memberContext.profile?.fullName
                     : "Sign in to continue"}
@@ -272,7 +268,7 @@ export default async function AccountPage({ searchParams }: AccountPageProps) {
                 <form action="/auth/signout" method="post">
                   <button
                     type="submit"
-                    className="rounded-full border border-emerald-200 bg-emerald-50 px-4 py-2 text-sm font-semibold text-emerald-700 transition hover:bg-emerald-100"
+                    className="rounded-lg border border-[#c6d6ff] bg-[#f0f5ff] px-4 py-2 text-sm font-semibold text-[#245ee5] transition hover:bg-blue-100"
                   >
                     Sign out
                   </button>
@@ -280,14 +276,14 @@ export default async function AccountPage({ searchParams }: AccountPageProps) {
               ) : (
                 <Link
                   href="/login"
-                  className="rounded-full border border-emerald-200 bg-emerald-50 px-4 py-2 text-sm font-semibold text-emerald-700 transition hover:bg-emerald-100"
+                  className="rounded-lg border border-[#c6d6ff] bg-[#f0f5ff] px-4 py-2 text-sm font-semibold text-[#245ee5] transition hover:bg-blue-100"
                 >
                   Login
                 </Link>
               )}
             </div>
 
-            <div className="rounded-[1.75rem] border border-slate-200 bg-slate-50 p-5">
+            <div className="rounded-xl border border-slate-200 bg-[#f8faff] p-5">
               <SectionLabel>Membership Status</SectionLabel>
               <h3 className="mt-3 text-xl font-bold tracking-tight text-slate-950">
                 {membershipTitle}
@@ -299,7 +295,7 @@ export default async function AccountPage({ searchParams }: AccountPageProps) {
               <div className="mt-5 flex items-center gap-3">
                 <div className="h-2.5 w-full rounded-full bg-slate-200">
                   <div
-                    className="h-2.5 rounded-full bg-emerald-500"
+                    className="h-2.5 rounded-full bg-[#00a9a4]"
                     style={{ width: `${progressPercent}%` }}
                   />
                 </div>
@@ -324,7 +320,7 @@ export default async function AccountPage({ searchParams }: AccountPageProps) {
               </div>
             </div>
 
-            <div className="mt-5 rounded-[1.75rem] border border-emerald-200 bg-emerald-50 p-5">
+            <div className="mt-5 rounded-xl border border-[#b8e9e3] bg-[#eefbf9] p-5">
               <SectionLabel>Teacher Tools</SectionLabel>
               <h3 className="mt-3 text-xl font-bold tracking-tight text-slate-950">
                 Scheme Bot
@@ -334,7 +330,7 @@ export default async function AccountPage({ searchParams }: AccountPageProps) {
               </p>
               <Link
                 href="/scheme-bot"
-                className="mt-4 inline-flex w-full justify-center rounded-full bg-emerald-500 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-600 sm:w-auto"
+                className="mt-4 inline-flex w-full justify-center rounded-lg bg-[#2764f5] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#1d53d5] sm:w-auto"
               >
                 Open Scheme Bot
               </Link>

@@ -294,11 +294,11 @@ export function LessonPlayer({
           ) : (
             <p>
               Sign in to save progress across devices.{" "}
-              <Link href={loginHref} className="font-semibold text-[#1b973c]">
+              <Link href={loginHref} className="font-semibold text-[#2764f5]">
                 Login
               </Link>{" "}
               or{" "}
-              <Link href={signupHref} className="font-semibold text-[#1b973c]">
+              <Link href={signupHref} className="font-semibold text-[#2764f5]">
                 create an account
               </Link>
               .
@@ -323,7 +323,7 @@ export function LessonPlayer({
     <section className="learning-panel rounded-[2rem] p-6 sm:p-8">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#1b973c]">
+          <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#2764f5]">
             {isQuiz ? "Topic quiz" : "Interactive practice"}
           </p>
           <h2 className="mt-2 text-2xl font-black tracking-tight text-slate-900">
@@ -340,7 +340,7 @@ export function LessonPlayer({
 
       <div className="mt-5 h-3 rounded-full bg-stone-200">
         <div
-          className="h-full rounded-full bg-[linear-gradient(90deg,#25b24a,#31b8a7,#f3a61a)] transition-all"
+          className="h-full rounded-full bg-[linear-gradient(90deg,#2764f5,#00a9a4,#f3a61a)] transition-all"
           style={{ width: `${Math.max(progressPercent, 6)}%` }}
         />
       </div>
@@ -392,7 +392,7 @@ export function LessonPlayer({
                 onClick={() => handleChoice(choiceIndex)}
                 className={`learning-answer-choice rounded-2xl border px-4 py-4 text-left text-base font-semibold ${
                   isSelected
-                    ? "border-[#25b24a] bg-[#25b24a] text-white shadow-[0_18px_35px_rgba(37,178,74,0.24)]"
+                    ? "border-[#2764f5] bg-[#2764f5] text-white shadow-[0_18px_35px_rgba(39,100,245,0.24)]"
                     : "border-stone-200 bg-white text-slate-800 hover:border-[#31b8a7] hover:bg-[#f3fcfa]"
                 }`}
               >

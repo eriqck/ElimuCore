@@ -141,7 +141,7 @@ export default async function TopicPage({ params }: TopicPageProps) {
   const firstLesson = freeLessons[0] ?? topic.lessons[0] ?? null;
 
   return (
-    <main className="min-h-screen bg-[#fbfaf7] text-slate-950">
+    <main className="min-h-screen bg-white text-[#172a45]">
       <MarketingEvent
         eventName="ViewContent"
         dedupeKey={`topic:${learningClass.slug}:${topic.slug}`}
@@ -154,19 +154,19 @@ export default async function TopicPage({ params }: TopicPageProps) {
         }}
       />
       <section className="relative overflow-hidden px-4 pb-16 pt-8 sm:px-5 sm:pt-10 lg:px-8 lg:pb-24 lg:pt-14">
-        <Bubble className="left-8 top-20 h-28 w-28 bg-emerald-300/60" />
-        <Bubble className="right-20 top-40 h-32 w-32 bg-fuchsia-300/70" />
-        <Bubble className="bottom-10 left-1/2 h-28 w-28 bg-sky-300/50" />
+        <Bubble className="left-8 top-20 h-28 w-28 bg-[#2764f5]/15" />
+        <Bubble className="right-20 top-40 h-32 w-32 bg-[#8b1038]/10" />
+        <Bubble className="bottom-10 left-1/2 h-28 w-28 bg-[#00a9a4]/15" />
 
         <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-[1.02fr_0.98fr]">
           <div className="relative z-10">
-            <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-white px-4 py-2 text-sm font-black text-emerald-700 shadow-sm">
+            <div className="mb-7 inline-flex items-center gap-2 rounded-lg border border-[#c6d6ff] bg-white px-4 py-2 text-sm font-bold text-[#245ee5] shadow-sm">
               <Icon name="sparkles" size={16} /> Topic path
             </div>
 
-            <h1 className="max-w-3xl text-4xl font-black leading-[0.95] tracking-[-0.06em] text-slate-950 sm:text-6xl lg:text-7xl">
+            <h1 className="font-display max-w-3xl text-[clamp(2.5rem,5.4vw,4.7rem)] leading-[0.98] tracking-[-0.045em] text-[#172a45]">
               Learn step by step.
-              <span className="block text-emerald-600">{topic.title}</span>
+              <span className="block italic text-[#2764f5]">{topic.title}</span>
             </h1>
 
             <p className="mt-6 max-w-xl text-lg leading-8 text-slate-600">
@@ -182,7 +182,7 @@ export default async function TopicPage({ params }: TopicPageProps) {
                     ? `/lessons/${topic.slug}/${firstLesson.slug}`
                     : `/classes/${learningClass.slug}`
                 }
-                className="group rounded-full bg-emerald-500 px-7 py-4 text-center text-base font-black text-white shadow-2xl shadow-emerald-200 transition hover:-translate-y-1 hover:bg-emerald-600"
+                className="group inline-flex min-h-12 items-center justify-center rounded-lg bg-[#2764f5] px-5 py-3 text-center text-sm font-bold text-white shadow-[0_12px_24px_rgba(39,100,245,0.2)] transition hover:-translate-y-0.5 hover:bg-[#1d53d5]"
               >
                 Start learning
                 <Icon
@@ -193,7 +193,7 @@ export default async function TopicPage({ params }: TopicPageProps) {
               </Link>
               <Link
                 href={`/classes/${learningClass.slug}`}
-                className="rounded-full border border-slate-200 bg-white px-7 py-4 text-center text-base font-black text-slate-900 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
+                className="inline-flex min-h-12 items-center justify-center rounded-lg border border-[#b8ccff] bg-white/80 px-4 py-3 text-center text-sm font-semibold text-[#245ee5] shadow-sm transition hover:bg-white"
               >
                 Back to class
               </Link>
@@ -207,7 +207,7 @@ export default async function TopicPage({ params }: TopicPageProps) {
               ].map(([value, label]) => (
                 <div
                   key={label}
-                  className="rounded-[2rem] border border-slate-200 bg-white/80 p-5 shadow-sm backdrop-blur"
+                  className="rounded-xl border border-slate-200 bg-white/85 p-4 shadow-sm backdrop-blur sm:p-5"
                 >
                   <p className="text-3xl font-black text-slate-950">{value}</p>
                   <p className="mt-1 text-sm font-semibold text-slate-500">
@@ -219,22 +219,22 @@ export default async function TopicPage({ params }: TopicPageProps) {
           </div>
 
           <div className="relative z-10">
-            <div className="relative overflow-hidden rounded-[3rem] bg-slate-950 p-5 shadow-2xl shadow-emerald-100">
-              <div className="absolute -right-16 -top-16 h-56 w-56 rounded-full bg-emerald-400/40 blur-3xl" />
-              <div className="absolute -bottom-20 -left-16 h-64 w-64 rounded-full bg-fuchsia-400/30 blur-3xl" />
+            <div className="relative overflow-hidden rounded-2xl border border-[#dce6f8] bg-white p-3 shadow-[0_22px_55px_rgba(23,42,69,0.12)] sm:rounded-[1.5rem] sm:p-5">
+              <div className="absolute -right-16 -top-16 h-56 w-56 rounded-full bg-[#2764f5]/15 blur-3xl" />
+              <div className="absolute -bottom-20 -left-16 h-64 w-64 rounded-full bg-[#8b1038]/10 blur-3xl" />
 
-              <div className="relative rounded-[2.4rem] bg-gradient-to-br from-emerald-400 via-emerald-500 to-green-600 p-6 text-white">
+              <div className="relative rounded-xl bg-[linear-gradient(135deg,#eaf2ff_0%,#f5fcfc_100%)] p-4 text-[#172a45] sm:rounded-2xl sm:p-6">
                 <div className="flex items-start justify-between gap-5">
                   <div>
-                    <p className="text-sm font-black uppercase tracking-[0.28em] text-white/70">
+                    <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#2764f5] sm:text-sm sm:tracking-[0.28em]">
                       In this topic
                     </p>
                     <h2 className="mt-3 text-4xl font-black tracking-[-0.04em]">
                       {learningClass.title}
                     </h2>
                   </div>
-                  <div className="grid h-16 w-16 place-items-center rounded-3xl bg-white/20 backdrop-blur">
-                    <Icon name="trophy" size={30} />
+                  <div className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-white text-[#00a9a4] shadow-sm sm:h-16 sm:w-16 sm:rounded-3xl">
+                    <Icon name="trophy" size={26} />
                   </div>
                 </div>
 
@@ -247,15 +247,15 @@ export default async function TopicPage({ params }: TopicPageProps) {
                   ].map((feature, index) => (
                     <div
                       key={feature}
-                      className="flex items-center justify-between rounded-3xl bg-white/[0.16] p-4 ring-1 ring-white/20 backdrop-blur"
+                      className="flex items-center justify-between gap-3 rounded-xl border border-white bg-white/80 p-3 shadow-sm sm:rounded-2xl sm:p-4"
                     >
                       <div className="flex items-center gap-3">
-                        <span className="grid h-9 w-9 place-items-center rounded-2xl bg-white text-emerald-600">
+                        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[#e7fbf8] text-[#00a9a4]">
                           <Icon name="check" size={18} />
                         </span>
-                        <span className="font-black">{feature}</span>
+                        <span className="text-sm font-semibold sm:text-base">{feature}</span>
                       </div>
-                      <span className="text-sm font-black text-white/70">
+                      <span className="shrink-0 text-xs font-bold text-slate-400 sm:text-sm">
                         0{index + 1}
                       </span>
                     </div>
@@ -272,7 +272,7 @@ export default async function TopicPage({ params }: TopicPageProps) {
                         {hasPremium ? "Unlocked" : "Preview"}
                       </p>
                     </div>
-                    <div className="flex gap-1 text-amber-400">
+                    <div className="flex gap-1 text-[#f4a51c]">
                       {[1, 2, 3].map((i) => (
                         <Icon key={i} name="star" size={22} />
                       ))}
@@ -280,7 +280,7 @@ export default async function TopicPage({ params }: TopicPageProps) {
                   </div>
                   <div className="mt-5 h-3 rounded-full bg-slate-100">
                     <div
-                      className="h-3 rounded-full bg-emerald-500"
+                      className="h-3 rounded-full bg-[#00a9a4]"
                       style={{ width: `${Math.max(summary.percent, 18)}%` }}
                     />
                   </div>
@@ -300,10 +300,10 @@ export default async function TopicPage({ params }: TopicPageProps) {
         <div className="mx-auto max-w-7xl">
           <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
-              <p className="text-sm font-black uppercase tracking-[0.32em] text-emerald-600">
+              <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#2764f5]">
                 Lessons
               </p>
-              <h2 className="mt-3 text-4xl font-black tracking-[-0.05em] text-slate-950">
+              <h2 className="font-display mt-3 text-3xl tracking-tight text-[#172a45] sm:text-4xl">
                 Open a lesson.
               </h2>
             </div>
@@ -317,10 +317,10 @@ export default async function TopicPage({ params }: TopicPageProps) {
               const lessonProgress = progressMap[lesson.slug] ?? null;
               const canAccess = canAccessLearningItem(lesson.access, hasPremium);
               const accent = [
-                "from-emerald-500 to-lime-400",
-                "from-sky-400 to-cyan-400",
+                "from-[#2764f5] to-[#00b6c8]",
+                "from-[#00a9a4] to-[#43c7bd]",
                 "from-amber-400 to-orange-400",
-                "from-fuchsia-500 to-pink-400"
+                "from-[#8b1038] to-[#d54b70]"
               ][index % 4];
 
               const content = (
@@ -340,7 +340,7 @@ export default async function TopicPage({ params }: TopicPageProps) {
                         <Icon
                           name="play"
                           size={19}
-                          className="text-emerald-600"
+                          className="text-[#2764f5]"
                         />
                       ) : (
                         <Icon
@@ -351,7 +351,7 @@ export default async function TopicPage({ params }: TopicPageProps) {
                       )}
                     </div>
 
-                    <h3 className="text-2xl font-black tracking-[-0.03em] text-slate-950">
+                    <h3 className="font-display text-xl font-semibold tracking-tight text-[#172a45] sm:text-2xl">
                       {lesson.title}
                     </h3>
                     <p className="mt-4 text-sm leading-7 text-slate-600">
@@ -359,7 +359,7 @@ export default async function TopicPage({ params }: TopicPageProps) {
                     </p>
 
                     <div className="mt-8 grid grid-cols-2 gap-3">
-                      <div className="rounded-3xl bg-slate-50 p-4">
+                      <div className="rounded-xl bg-[#f0f5ff] p-3 sm:rounded-2xl sm:p-4">
                         <p className="text-2xl font-black">
                           {lesson.estimatedMinutes}
                         </p>
@@ -367,7 +367,7 @@ export default async function TopicPage({ params }: TopicPageProps) {
                           Minutes
                         </p>
                       </div>
-                      <div className="rounded-3xl bg-slate-50 p-4">
+                      <div className="rounded-xl bg-[#fff8e6] p-3 sm:rounded-2xl sm:p-4">
                         <p className="text-2xl font-black">
                           {lessonProgress?.completed ? "Done" : "Ready"}
                         </p>
@@ -386,7 +386,7 @@ export default async function TopicPage({ params }: TopicPageProps) {
                     <div
                       className={`mt-6 w-full rounded-full px-5 py-4 text-center text-sm font-black transition ${
                         canAccess
-                          ? "bg-emerald-500 text-white shadow-lg shadow-emerald-100 hover:bg-emerald-600"
+                          ? "bg-[#2764f5] text-white shadow-[0_10px_20px_rgba(39,100,245,0.18)] hover:bg-[#1d53d5]"
                           : "bg-slate-100 text-slate-500 hover:bg-slate-200"
                       }`}
                     >
@@ -397,7 +397,7 @@ export default async function TopicPage({ params }: TopicPageProps) {
               );
 
               const commonClassName = `group relative overflow-hidden rounded-[2.5rem] border border-slate-200 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-slate-200 ${
-                index === 0 ? "ring-2 ring-emerald-200" : ""
+                index === 0 ? "ring-2 ring-[#c6d6ff]" : ""
               }`;
 
               return (

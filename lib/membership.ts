@@ -191,7 +191,7 @@ export async function getCurrentMemberContext(): Promise<MemberContext> {
         profileRow?.full_name?.trim() ||
         user.user_metadata?.full_name ||
         user.email?.split("@")[0] ||
-        "ELimuCore Member",
+        "Kurevise Member",
       role: profileRow?.role ?? "member"
     };
 

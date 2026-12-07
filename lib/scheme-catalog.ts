@@ -50,7 +50,6 @@ function parseGradeNumber(classLabel: string) {
   const match = classLabel.match(/(\d{1,2})/);
   return match ? Number.parseInt(match[1], 10) : null;
 }
-
 export function resolveSchemeBand(
   stage: SchemeStage,
   classLabel: string
@@ -229,4 +228,3 @@ export function getSuggestedSchemeTextbook(args: {
       return `${args.subject.trim()} Learner's Book ${buildJuniorLabel(classLabel)}`;
   }
 }
-

@@ -81,18 +81,18 @@ export default async function LessonPage({ params }: LessonPageProps) {
         <div className="learning-orb-secondary absolute right-0 top-0 h-36 w-36 sm:h-44 sm:w-44" />
 
         <div className="flex flex-wrap items-center gap-3 text-sm font-medium text-slate-500">
-          <Link href="/classes" className="transition hover:text-[#1b973c]">
+          <Link href="/classes" className="transition hover:text-[#2764f5]">
             Classes
           </Link>
           <span>/</span>
           <Link
             href={`/classes/${learningClass.slug}`}
-            className="transition hover:text-[#1b973c]"
+            className="transition hover:text-[#2764f5]"
           >
             {learningClass.title}
           </Link>
           <span>/</span>
-          <Link href={topicHref} className="transition hover:text-[#1b973c]">
+          <Link href={topicHref} className="transition hover:text-[#2764f5]">
             {topic.title}
           </Link>
         </div>
@@ -134,9 +134,9 @@ export default async function LessonPage({ params }: LessonPageProps) {
               key={objective}
               className={`learning-lift-card rounded-3xl border p-5 text-sm font-medium leading-6 ${
                 index % 3 === 0
-                  ? "border-[#daf5ef] bg-[#eefbf8] text-[#155c54]"
+                  ? "border-[#c6d6ff] bg-[#f0f5ff] text-[#245ee5]"
                   : index % 3 === 1
-                    ? "border-[#e6d8f6] bg-[#f7f3ff] text-[#5f3c83]"
+                    ? "border-[#b8e9e3] bg-[#eefbf9] text-[#137c76]"
                     : "border-[#f6e1b6] bg-[#fff8ea] text-[#8a5e09]"
               }`}
             >
@@ -156,14 +156,14 @@ export default async function LessonPage({ params }: LessonPageProps) {
                     key={card.id}
                     className={`learning-lift-card rounded-[2rem] border p-6 shadow-[var(--shadow-card)] ${
                       index % 3 === 0
-                        ? "border-[#daf5ef] bg-[linear-gradient(180deg,#eefbf8,#ffffff)]"
+                        ? "border-[#c6d6ff] bg-[linear-gradient(180deg,#f0f5ff,#ffffff)]"
                         : index % 3 === 1
-                          ? "border-[#e6d8f6] bg-[linear-gradient(180deg,#f7f3ff,#ffffff)]"
+                          ? "border-[#b8e9e3] bg-[linear-gradient(180deg,#eefbf9,#ffffff)]"
                           : "border-[#f6e1b6] bg-[linear-gradient(180deg,#fff8ea,#ffffff)]"
                     }`}
                   >
                     <div className="flex items-start justify-between gap-3">
-                      <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#1b973c]">
+                      <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#2764f5]">
                         Learn
                       </p>
                     </div>

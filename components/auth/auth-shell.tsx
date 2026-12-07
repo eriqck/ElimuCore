@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import logo from "@/assets/weblogo.png";
+import logo from "@/assets/kurevise-logo.png";
 
 type AuthShellProps = {
   title: string;
@@ -9,29 +9,33 @@ type AuthShellProps = {
 
 export function AuthShell({ title, children }: AuthShellProps) {
   return (
-    <main className="flex min-h-screen items-center justify-center bg-[#6f1023] px-4 py-10">
-      <div className="relative w-full max-w-[24rem]">
+    <main className="flex min-h-screen items-center justify-center bg-[linear-gradient(112deg,#eef5ff_0%,#fbfdff_54%,#fff8df_100%)] px-4 py-10">
+      <div className="relative w-full max-w-[26rem]">
         <Link
           href="/"
-          className="mx-auto mb-5 flex h-24 w-24 items-center justify-center overflow-hidden rounded-full bg-white shadow-[0_14px_28px_rgba(0,0,0,0.18)] transition hover:scale-[1.02]"
+          className="mx-auto mb-6 flex w-fit items-center justify-center rounded-xl bg-white px-5 py-3 shadow-[0_12px_30px_rgba(23,42,69,0.09)] transition hover:-translate-y-0.5"
         >
-          <div className="relative h-[5.35rem] w-[5.35rem]">
-            <Image
-              src={logo}
-              alt="ELimuCore"
-              priority
-              fill
-              className="object-contain object-center"
-            />
-          </div>
+          <Image
+            src={logo}
+            alt="Kurevise — CBE Education Partner"
+            width={420}
+            height={128}
+            priority
+            className="h-12 w-auto"
+          />
         </Link>
 
-        <section className="overflow-hidden rounded-2xl bg-white shadow-[0_28px_70px_rgba(0,0,0,0.28)]">
-          <div className="mx-4 mt-4 rounded-lg bg-[#e7286f] px-4 py-4 text-center text-lg font-semibold tracking-[0.14em] text-white sm:text-xl">
-            {title}
+        <section className="overflow-hidden rounded-2xl border border-[#dce6f8] bg-white shadow-[0_22px_55px_rgba(23,42,69,0.12)]">
+          <div className="border-b border-slate-100 bg-[#f4f8ff] px-5 py-5 text-center sm:px-7">
+            <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#2764f5]">
+              Your learning account
+            </p>
+            <h1 className="font-display mt-2 text-2xl font-semibold text-[#172a45] sm:text-3xl">
+              {title}
+            </h1>
           </div>
 
-          <div className="px-5 pb-5 pt-5 sm:px-6 sm:pb-6">{children}</div>
+          <div className="px-5 py-6 sm:px-7 sm:py-7">{children}</div>
         </section>
       </div>
     </main>

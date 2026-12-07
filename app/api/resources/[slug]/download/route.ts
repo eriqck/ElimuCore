@@ -59,7 +59,7 @@ export async function GET(
     if (resource.access === "premium" && !canAccessPremium) {
       return NextResponse.redirect(
         new URL(
-          `/account?notice=${encodeNotice("An active membership is required to download premium ELimuCore resources.")}`,
+          `/account?notice=${encodeNotice("An active membership is required to download premium Kurevise resources.")}`,
           request.url
         )
       );

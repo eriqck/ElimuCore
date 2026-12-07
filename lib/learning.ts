@@ -161,8 +161,8 @@ function normalizeLesson(
     topicSlug: topic.slug,
     classSlug: topic.class_slug,
     title: cleanText(row.title, "Untitled lesson"),
-    summary: cleanText(row.summary, "A guided ELimuCore lesson."),
-    description: cleanText(row.description, "A guided ELimuCore lesson."),
+    summary: cleanText(row.summary, "A guided Kurevise lesson."),
+    description: cleanText(row.description, "A guided Kurevise lesson."),
     lessonType,
     access: row.access === "premium" ? "premium" : "free",
     estimatedMinutes: row.estimated_minutes ?? 8,
@@ -245,10 +245,10 @@ async function getSupabaseLearningCatalog(): Promise<LearningClass[]> {
             slug: topic.slug,
             classSlug: item.slug,
             title: cleanText(topic.title, "Untitled topic"),
-            summary: cleanText(topic.summary, "A structured ELimuCore topic."),
+            summary: cleanText(topic.summary, "A structured Kurevise topic."),
             description: cleanText(
               topic.description,
-              "A structured ELimuCore topic."
+              "A structured Kurevise topic."
             ),
             access:
               topic.access === "premium"
@@ -269,10 +269,10 @@ async function getSupabaseLearningCatalog(): Promise<LearningClass[]> {
         return {
           slug: item.slug,
           title: cleanText(item.title, "Untitled class"),
-          subtitle: cleanText(item.subtitle, "A structured ELimuCore class."),
+          subtitle: cleanText(item.subtitle, "A structured Kurevise class."),
           description: cleanText(
             item.description,
-            "A structured ELimuCore class."
+            "A structured Kurevise class."
           ),
           audience: cleanText(
             item.audience,

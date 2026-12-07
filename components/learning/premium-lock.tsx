@@ -23,7 +23,7 @@ export function PremiumLock({ loginHref, signupHref }: PremiumLockProps) {
         />
       </div>
       <p className="mt-4 max-w-3xl text-base leading-7 text-slate-600">
-        This lesson opens with an active ELimuCore membership. Sign in to keep
+        This lesson opens with an active Kurevise membership. Sign in to keep
         learning now, or start a membership to unlock the full lesson path,
         quizzes, and saved progress.
       </p>
@@ -53,7 +53,7 @@ export function PremiumLock({ loginHref, signupHref }: PremiumLockProps) {
             <p className="text-sm font-semibold uppercase tracking-[0.16em] text-slate-700">
               {plan.name}
             </p>
-            <p className="mt-3 text-3xl font-black tracking-tight text-[#1b973c]">
+            <p className="mt-3 text-3xl font-black tracking-tight text-[#2764f5]">
               {plan.price}
             </p>
             <p className="mt-2 text-sm leading-6 text-slate-700">

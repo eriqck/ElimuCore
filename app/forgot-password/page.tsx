@@ -12,7 +12,7 @@ type ForgotPasswordPageProps = {
 
 export const metadata: Metadata = {
   title: "Forgot Password",
-  description: "Request an ELimuCore password reset code.",
+  description: "Request a Kurevise password reset code.",
   robots: {
     index: false,
     follow: false
@@ -48,7 +48,7 @@ export default async function ForgotPasswordPage({
         ) : null}
 
         <form action="/auth/forgot-password" method="post" className="grid gap-5">
-          <div className="border-b border-stone-300">
+          <div>
             <label htmlFor="email" className="sr-only">
               Email address
             </label>
@@ -59,13 +59,13 @@ export default async function ForgotPasswordPage({
               defaultValue={email}
               placeholder="Email address"
               required
-              className="w-full border-0 bg-transparent px-1 py-3 text-base text-slate-900 outline-none placeholder:text-slate-400"
+              className="h-12 w-full rounded-lg border border-slate-200 bg-white px-4 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-[#2764f5] focus:ring-2 focus:ring-blue-100"
             />
           </div>
 
           <button
             type="submit"
-            className="mt-2 rounded-md bg-[#18b6cf] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#1099af]"
+            className="brand-button-primary mt-2 rounded-lg px-5 py-3 text-sm font-semibold text-white transition"
           >
             SEND CODE
           </button>
@@ -73,7 +73,7 @@ export default async function ForgotPasswordPage({
 
         <Link
           href="/login"
-          className="inline-flex items-center justify-center rounded-md bg-[#2ab249] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#23953d]"
+          className="brand-button-secondary inline-flex items-center justify-center rounded-lg px-5 py-3 text-sm font-semibold transition"
         >
           BACK TO LOGIN
         </Link>

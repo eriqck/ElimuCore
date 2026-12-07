@@ -203,7 +203,7 @@ export async function buildSchemeDocxBuffer(content: SchemeDocumentContent) {
                 alignment: AlignmentType.CENTER,
                 children: [
                   new TextRun({
-                    text: "Prepared with ELimuCore Scheme Bot",
+                    text: "Prepared with Kurevise Scheme Bot",
                     italics: true,
                     color: "475569",
                     size: 18
@@ -331,7 +331,7 @@ export async function buildLessonPlanDocxBuffer(
                 alignment: AlignmentType.CENTER,
                 children: [
                   new TextRun({
-                    text: "Prepared with ELimuCore Scheme Bot",
+                    text: "Prepared with Kurevise Scheme Bot",
                     italics: true,
                     color: "475569",
                     size: 18
@@ -448,7 +448,7 @@ export async function buildAssessmentDocxBuffer(
                 alignment: AlignmentType.CENTER,
                 children: [
                   new TextRun({
-                    text: "Prepared with ELimuCore Scheme Bot",
+                    text: "Prepared with Kurevise Scheme Bot",
                     italics: true,
                     color: "475569",
                     size: 18
@@ -621,7 +621,7 @@ export async function buildMarkingSchemeDocxBuffer(
                 alignment: AlignmentType.CENTER,
                 children: [
                   new TextRun({
-                    text: "Prepared with ELimuCore Scheme Bot",
+                    text: "Prepared with Kurevise Scheme Bot",
                     italics: true,
                     color: "475569",
                     size: 18
@@ -787,7 +787,7 @@ export async function buildLessonNotesDocxBuffer(
                 alignment: AlignmentType.CENTER,
                 children: [
                   new TextRun({
-                    text: "Prepared with ELimuCore Scheme Bot",
+                    text: "Prepared with Kurevise Scheme Bot",
                     italics: true,
                     color: "475569",
                     size: 18

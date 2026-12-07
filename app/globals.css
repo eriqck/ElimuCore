@@ -3,17 +3,17 @@
 :root {
   --surface: #ffffff;
   --surface-elevated: rgba(255, 255, 255, 0.98);
-  --ink: #1f2937;
-  --brand-burgundy: #8b1028;
-  --brand-burgundy-deep: #6e0d20;
-  --brand-green: #25b24a;
-  --brand-green-deep: #1b973c;
-  --brand-gold: #f3a61a;
-  --brand-gold-deep: #d99212;
-  --brand-cream: #ffffff;
-  --brand-cream-soft: #fcf8f9;
-  --shadow-soft: 0 24px 60px rgba(104, 20, 41, 0.1);
-  --shadow-card: 0 18px 45px rgba(104, 20, 41, 0.08);
+  --ink: #172a45;
+  --brand-burgundy: #8b1038;
+  --brand-burgundy-deep: #6e0d2b;
+  --brand-green: #2764f5;
+  --brand-green-deep: #1d53d5;
+  --brand-gold: #f4a51c;
+  --brand-gold-deep: #d98b08;
+  --brand-cream: #fffaf0;
+  --brand-cream-soft: #f4f8ff;
+  --shadow-soft: 0 24px 60px rgba(33, 91, 220, 0.1);
+  --shadow-card: 0 18px 45px rgba(23, 42, 69, 0.07);
 }
 
 * {
@@ -56,7 +56,7 @@ summary::-webkit-details-marker {
 }
 
 ::selection {
-  background: rgba(143, 21, 56, 0.18);
+  background: rgba(39, 100, 245, 0.18);
 }
 
 .font-display {
@@ -71,30 +71,30 @@ summary::-webkit-details-marker {
 
 .mesh-panel {
   background:
-    linear-gradient(135deg, rgba(255, 255, 255, 1), rgba(252, 248, 249, 0.98)),
-    radial-gradient(circle at bottom right, rgba(139, 16, 40, 0.08), transparent 42%);
+    linear-gradient(135deg, rgba(244, 248, 255, 1), rgba(255, 255, 255, 0.98)),
+    radial-gradient(circle at bottom right, rgba(39, 100, 245, 0.08), transparent 42%);
 }
 
 .brand-kicker {
-  color: var(--brand-green);
+  color: #2764f5;
 }
 
 .brand-button-primary {
-  background: linear-gradient(180deg, #36c45a 0%, #25b24a 100%);
+  background: linear-gradient(180deg, #3978ff 0%, #2764f5 100%);
   color: #fff;
-  box-shadow: 0 18px 34px rgba(37, 178, 74, 0.24);
+  box-shadow: 0 14px 28px rgba(39, 100, 245, 0.2);
   transform-style: preserve-3d;
 }
 
 .brand-button-primary:hover {
-  background: linear-gradient(180deg, #30b754 0%, #1b973c 100%);
+  background: linear-gradient(180deg, #2f6feb 0%, #1d53d5 100%);
   transform: translateY(-3px) rotateX(6deg);
 }
 
 .brand-button-secondary {
-  border: 1px solid rgba(37, 178, 74, 0.2);
+  border: 1px solid rgba(39, 100, 245, 0.25);
   background: rgba(255, 255, 255, 0.92);
-  color: var(--brand-green);
+  color: #245ee5;
   transform-style: preserve-3d;
 }
 
@@ -106,7 +106,7 @@ summary::-webkit-details-marker {
 }
 
 .brand-band {
-  background: linear-gradient(90deg, #660c1f 0%, #8b1028 55%, #a81c3d 100%);
+  background: linear-gradient(108deg, #19346e 0%, #1b438e 56%, #006b70 100%);
   color: #fff;
 }
 
@@ -120,19 +120,19 @@ summary::-webkit-details-marker {
 .learning-stage {
   perspective: 1800px;
   background:
-    radial-gradient(circle at top left, rgba(49, 184, 167, 0.09), transparent 22%),
-    radial-gradient(circle at top right, rgba(141, 77, 178, 0.08), transparent 18%),
+    radial-gradient(circle at top left, rgba(39, 100, 245, 0.09), transparent 22%),
+    radial-gradient(circle at top right, rgba(0, 169, 164, 0.08), transparent 18%),
     radial-gradient(circle at bottom left, rgba(243, 166, 26, 0.08), transparent 18%),
-    linear-gradient(180deg, #fffdfa 0%, #ffffff 42%, #fdf7f8 100%);
+    linear-gradient(180deg, #eef5ff 0%, #ffffff 42%, #f5fcfc 100%);
 }
 
 .learning-panel {
   background:
-    radial-gradient(circle at top right, rgba(49, 184, 167, 0.16), transparent 24%),
-    radial-gradient(circle at bottom left, rgba(141, 77, 178, 0.12), transparent 22%),
-    linear-gradient(135deg, rgba(255, 255, 255, 0.98), rgba(255, 248, 250, 0.96));
-  border: 1px solid rgba(37, 178, 74, 0.08);
-  box-shadow: 0 22px 55px rgba(21, 95, 132, 0.08);
+    radial-gradient(circle at top right, rgba(0, 169, 164, 0.14), transparent 24%),
+    radial-gradient(circle at bottom left, rgba(39, 100, 245, 0.1), transparent 22%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.98), rgba(244, 248, 255, 0.96));
+  border: 1px solid rgba(39, 100, 245, 0.12);
+  box-shadow: 0 22px 55px rgba(23, 42, 69, 0.08);
   transform-style: preserve-3d;
   animation: learning-panel-sway 10s ease-in-out infinite;
 }
@@ -141,10 +141,10 @@ summary::-webkit-details-marker {
   border-radius: 999px;
   background:
     radial-gradient(circle at 30% 28%, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.18) 24%, transparent 26%),
-    radial-gradient(circle at 38% 34%, rgba(78, 208, 113, 0.95), rgba(37, 178, 74, 0.65) 55%, rgba(27, 151, 60, 0.2) 78%, transparent 100%);
+    radial-gradient(circle at 38% 34%, rgba(94, 146, 255, 0.95), rgba(39, 100, 245, 0.65) 55%, rgba(29, 83, 213, 0.2) 78%, transparent 100%);
   box-shadow:
-    inset -18px -22px 34px rgba(27, 151, 60, 0.18),
-    0 18px 36px rgba(37, 178, 74, 0.2);
+    inset -18px -22px 34px rgba(29, 83, 213, 0.18),
+    0 18px 36px rgba(39, 100, 245, 0.2);
   animation: learning-orb-float 8s ease-in-out infinite;
 }
 
@@ -152,10 +152,10 @@ summary::-webkit-details-marker {
   border-radius: 999px;
   background:
     radial-gradient(circle at 30% 28%, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.16) 24%, transparent 26%),
-    radial-gradient(circle at 42% 36%, rgba(141, 77, 178, 0.88), rgba(111, 77, 178, 0.58) 55%, rgba(111, 77, 178, 0.16) 78%, transparent 100%);
+    radial-gradient(circle at 42% 36%, rgba(67, 199, 189, 0.88), rgba(0, 169, 164, 0.58) 55%, rgba(0, 169, 164, 0.16) 78%, transparent 100%);
   box-shadow:
-    inset -18px -22px 34px rgba(95, 60, 131, 0.18),
-    0 18px 36px rgba(111, 77, 178, 0.2);
+    inset -18px -22px 34px rgba(0, 135, 130, 0.18),
+    0 18px 36px rgba(0, 169, 164, 0.2);
   animation: learning-orb-float 8.8s ease-in-out infinite;
   animation-delay: 0.7s;
 }
@@ -176,10 +176,10 @@ summary::-webkit-details-marker {
   display: inline-flex;
   align-items: center;
   border-radius: 999px;
-  background: linear-gradient(180deg, #36c45a 0%, #25b24a 100%);
+  background: linear-gradient(180deg, #3978ff 0%, #2764f5 100%);
   padding: 0.7rem 1rem;
   color: #ffffff;
-  box-shadow: 0 18px 34px rgba(37, 178, 74, 0.24);
+  box-shadow: 0 18px 34px rgba(39, 100, 245, 0.24);
   transform-style: preserve-3d;
   animation: learning-hero-chip-bob 5.6s ease-in-out infinite;
 }
@@ -187,7 +187,7 @@ summary::-webkit-details-marker {
 .learning-band {
   background:
     radial-gradient(circle at top right, rgba(255, 255, 255, 0.12), transparent 20%),
-    linear-gradient(135deg, #17903a 0%, #25b24a 54%, #4ed071 100%);
+    linear-gradient(135deg, #19346e 0%, #2764f5 54%, #00a9a4 100%);
   color: #fff;
   transform-style: preserve-3d;
   animation: learning-band-sway 11s ease-in-out infinite;
@@ -217,7 +217,7 @@ summary::-webkit-details-marker {
 .learning-lift-card:hover {
   transform: translateY(-4px);
   box-shadow: 0 22px 44px rgba(21, 95, 132, 0.12);
-  border-color: rgba(37, 178, 74, 0.28);
+  border-color: rgba(39, 100, 245, 0.28);
 }
 
 .learning-float {
@@ -235,16 +235,16 @@ summary::-webkit-details-marker {
 
 .learning-audio-button {
   border: 1px solid rgba(49, 184, 167, 0.2);
-  background: linear-gradient(135deg, #ffffff, #eefbf8);
+  background: linear-gradient(135deg, #ffffff, #eef5ff);
   color: #0f172a;
-  box-shadow: 0 14px 32px rgba(49, 184, 167, 0.12);
+  box-shadow: 0 14px 32px rgba(39, 100, 245, 0.12);
   transform-style: preserve-3d;
 }
 
 .learning-audio-button[data-speaking="true"] {
-  border-color: rgba(141, 77, 178, 0.28);
-  background: linear-gradient(135deg, #f7f1ff, #eefbf8);
-  box-shadow: 0 20px 40px rgba(141, 77, 178, 0.16);
+  border-color: rgba(0, 169, 164, 0.28);
+  background: linear-gradient(135deg, #eef5ff, #eefbf8);
+  box-shadow: 0 20px 40px rgba(0, 169, 164, 0.16);
 }
 
 .learning-audio-bars {
@@ -258,7 +258,7 @@ summary::-webkit-details-marker {
   width: 3px;
   height: 8px;
   border-radius: 999px;
-  background: #25b24a;
+  background: #2764f5;
   opacity: 0.45;
   transform-origin: center bottom;
 }
@@ -286,7 +286,7 @@ summary::-webkit-details-marker {
 
 .learning-answer-choice:hover {
   transform: translateY(-2px);
-  box-shadow: 0 12px 22px rgba(49, 184, 167, 0.12);
+  box-shadow: 0 12px 22px rgba(39, 100, 245, 0.12);
 }
 
 .learning-highlight-shell {
@@ -315,27 +315,27 @@ summary::-webkit-details-marker {
 }
 
 .learning-green-button {
-  background: linear-gradient(180deg, #36c45a 0%, #25b24a 100%);
+  background: linear-gradient(180deg, #3978ff 0%, #2764f5 100%);
   color: #fff;
-  box-shadow: 0 18px 34px rgba(37, 178, 74, 0.24);
+  box-shadow: 0 18px 34px rgba(39, 100, 245, 0.24);
   transform-style: preserve-3d;
 }
 
 .learning-green-button:hover {
-  background: linear-gradient(180deg, #30b754 0%, #1b973c 100%);
+  background: linear-gradient(180deg, #2f6feb 0%, #1d53d5 100%);
   transform: translateY(-3px) rotateX(6deg);
 }
 
 .learning-outline-button {
-  border: 1px solid rgba(37, 178, 74, 0.2);
+  border: 1px solid rgba(39, 100, 245, 0.25);
   background: rgba(255, 255, 255, 0.92);
-  color: #25b24a;
+  color: #245ee5;
   transform-style: preserve-3d;
 }
 
 .learning-outline-button:hover {
-  border-color: #25b24a;
-  background: #25b24a;
+  border-color: #2764f5;
+  background: #2764f5;
   color: #fff;
   transform: translateY(-3px) rotateX(6deg);
 }
@@ -523,9 +523,9 @@ summary::-webkit-details-marker {
   position: relative;
   isolation: isolate;
   background:
-    radial-gradient(circle at top left, rgba(126, 92, 255, 0.12), transparent 24%),
-    radial-gradient(circle at top right, rgba(84, 174, 255, 0.12), transparent 22%),
-    linear-gradient(180deg, #f7f8ff 0%, #eef2ff 40%, #ffffff 100%);
+    radial-gradient(circle at top left, rgba(39, 100, 245, 0.12), transparent 24%),
+    radial-gradient(circle at top right, rgba(0, 169, 164, 0.12), transparent 22%),
+    linear-gradient(180deg, #eef5ff 0%, #f5fcfc 40%, #ffffff 100%);
 }
 
 .scheme-bot-stage::before,
@@ -543,7 +543,7 @@ summary::-webkit-details-marker {
   left: -2rem;
   height: 12rem;
   width: 12rem;
-  background: rgba(126, 92, 255, 0.16);
+  background: rgba(39, 100, 245, 0.16);
 }
 
 .scheme-bot-stage::after {
@@ -551,27 +551,27 @@ summary::-webkit-details-marker {
   top: 18rem;
   height: 14rem;
   width: 14rem;
-  background: rgba(84, 174, 255, 0.14);
+  background: rgba(0, 169, 164, 0.14);
 }
 
 .scheme-bot-surface-card {
-  border: 1px solid rgba(134, 146, 221, 0.18);
+  border: 1px solid rgba(39, 100, 245, 0.16);
   background:
     linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(250, 251, 255, 0.98)),
-    radial-gradient(circle at top right, rgba(126, 92, 255, 0.08), transparent 28%);
+    radial-gradient(circle at top right, rgba(39, 100, 245, 0.08), transparent 28%);
   box-shadow:
-    0 22px 60px rgba(48, 61, 121, 0.08),
-    0 2px 8px rgba(48, 61, 121, 0.04);
+    0 22px 60px rgba(23, 42, 69, 0.08),
+    0 2px 8px rgba(23, 42, 69, 0.04);
   border-radius: 2rem;
 }
 
 .scheme-bot-dark-card {
   border: 1px solid rgba(255, 255, 255, 0.12);
   background:
-    linear-gradient(135deg, #1b2148 0%, #302a7f 48%, #5746d7 100%),
+    linear-gradient(135deg, #19346e 0%, #2764f5 54%, #006b70 100%),
     radial-gradient(circle at top right, rgba(255, 255, 255, 0.16), transparent 20%);
   color: #fff;
-  box-shadow: 0 26px 64px rgba(32, 39, 94, 0.2);
+  box-shadow: 0 26px 64px rgba(23, 42, 69, 0.2);
   border-radius: 2rem;
   padding: 1.75rem;
 }
@@ -582,9 +582,9 @@ summary::-webkit-details-marker {
   border-radius: 2rem;
   padding: 1.75rem;
   background:
-    linear-gradient(135deg, #191f44 0%, #302a7f 44%, #6652ff 100%),
+    linear-gradient(135deg, #19346e 0%, #2764f5 54%, #006b70 100%),
     radial-gradient(circle at top right, rgba(255, 255, 255, 0.16), transparent 16%);
-  box-shadow: 0 28px 72px rgba(45, 56, 122, 0.24);
+  box-shadow: 0 28px 72px rgba(23, 42, 69, 0.2);
 }
 
 .scheme-bot-preview-glow {
@@ -602,9 +602,9 @@ summary::-webkit-details-marker {
   align-items: center;
   gap: 0.35rem;
   border-radius: 999px;
-  background: rgba(96, 79, 255, 0.12);
+  background: rgba(39, 100, 245, 0.1);
   padding: 0.6rem 0.95rem;
-  color: #584cf1;
+  color: #245ee5;
   font-size: 0.72rem;
   font-weight: 800;
   letter-spacing: 0.22em;
@@ -617,7 +617,7 @@ summary::-webkit-details-marker {
 }
 
 .scheme-bot-gradient-text {
-  background: linear-gradient(135deg, #5746d7 0%, #7b5cff 44%, #3a94ff 100%);
+  background: linear-gradient(135deg, #2764f5 0%, #1d53d5 52%, #00a9a4 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -644,14 +644,14 @@ summary::-webkit-details-marker {
 .scheme-bot-button-primary {
   min-height: 3.25rem;
   padding: 0.95rem 1.35rem;
-  background: linear-gradient(135deg, #584cf1 0%, #7263ff 48%, #4498ff 100%);
+  background: linear-gradient(135deg, #3978ff 0%, #2764f5 54%, #00a9a4 100%);
   color: #fff;
-  box-shadow: 0 18px 34px rgba(93, 84, 255, 0.24);
+  box-shadow: 0 18px 34px rgba(39, 100, 245, 0.22);
 }
 
 .scheme-bot-button-primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 24px 38px rgba(93, 84, 255, 0.3);
+  box-shadow: 0 24px 38px rgba(39, 100, 245, 0.28);
 }
 
 .scheme-bot-button-secondary {
@@ -659,15 +659,15 @@ summary::-webkit-details-marker {
   padding: 0.95rem 1.35rem;
   border: 1px solid rgba(100, 109, 173, 0.22);
   background: rgba(255, 255, 255, 0.88);
-  color: #2b315e;
+  color: #245ee5;
 }
 
 .scheme-bot-button-secondary:hover,
 .scheme-bot-inline-button:hover {
   transform: translateY(-2px);
-  border-color: rgba(88, 76, 241, 0.28);
-  background: #eef1ff;
-  color: #3127aa;
+  border-color: rgba(39, 100, 245, 0.28);
+  background: #eef5ff;
+  color: #1d53d5;
 }
 
 .scheme-bot-access-pill {
@@ -676,9 +676,9 @@ summary::-webkit-details-marker {
   justify-content: center;
   min-height: 3rem;
   border-radius: 999px;
-  background: #eef1ff;
+  background: #eef5ff;
   padding: 0.85rem 1rem;
-  color: #2b315e;
+  color: #245ee5;
   font-size: 0.85rem;
   font-weight: 700;
 }
@@ -737,8 +737,8 @@ summary::-webkit-details-marker {
   height: 1.65rem;
   width: 1.65rem;
   border-radius: 999px;
-  background: #eef1ff;
-  color: #584cf1;
+  background: #eef5ff;
+  color: #245ee5;
   font-size: 0.72rem;
   font-weight: 800;
 }
@@ -762,7 +762,7 @@ summary::-webkit-details-marker {
   display: block;
   cursor: pointer;
   border-radius: 1.5rem;
-  border: 1px solid rgba(134, 146, 221, 0.18);
+  border: 1px solid rgba(39, 100, 245, 0.16);
   background: rgba(255, 255, 255, 0.82);
   padding: 1rem 1rem 1.05rem;
   transition:
@@ -774,14 +774,14 @@ summary::-webkit-details-marker {
 
 .scheme-bot-stage-card:hover {
   transform: translateY(-2px);
-  border-color: rgba(88, 76, 241, 0.24);
-  box-shadow: 0 18px 32px rgba(70, 84, 174, 0.08);
+  border-color: rgba(39, 100, 245, 0.24);
+  box-shadow: 0 18px 32px rgba(23, 42, 69, 0.08);
 }
 
 .scheme-bot-stage-card-active {
-  border-color: rgba(88, 76, 241, 0.36);
-  background: linear-gradient(180deg, #ffffff 0%, #f3f4ff 100%);
-  box-shadow: 0 18px 32px rgba(70, 84, 174, 0.08);
+  border-color: rgba(39, 100, 245, 0.36);
+  background: linear-gradient(180deg, #ffffff 0%, #f0f5ff 100%);
+  box-shadow: 0 18px 32px rgba(23, 42, 69, 0.08);
 }
 
 .scheme-bot-field-label {
@@ -815,9 +815,9 @@ summary::-webkit-details-marker {
 
 .scheme-bot-input:focus,
 .scheme-bot-textarea:focus {
-  border-color: rgba(88, 76, 241, 0.36);
+  border-color: rgba(39, 100, 245, 0.36);
   background: #fff;
-  box-shadow: 0 0 0 4px rgba(88, 76, 241, 0.08);
+  box-shadow: 0 0 0 4px rgba(39, 100, 245, 0.08);
 }
 
 .scheme-bot-suggestion-card {
@@ -828,7 +828,7 @@ summary::-webkit-details-marker {
   gap: 1rem;
   border-radius: 1.5rem;
   border: 1px solid rgba(134, 146, 221, 0.16);
-  background: linear-gradient(180deg, #fafbff 0%, #f3f5ff 100%);
+  background: linear-gradient(180deg, #fafcff 0%, #f0f5ff 100%);
   padding: 1rem 1.1rem;
 }
 
@@ -847,7 +847,7 @@ summary::-webkit-details-marker {
 
 .scheme-bot-form-note {
   border-radius: 1.5rem;
-  background: linear-gradient(180deg, #eef1ff 0%, #f6f8ff 100%);
+  background: linear-gradient(180deg, #eef5ff 0%, #f6faff 100%);
   padding: 1rem 1.1rem;
   color: #374064;
   font-size: 0.92rem;
@@ -879,7 +879,7 @@ summary::-webkit-details-marker {
 }
 
 .scheme-bot-note-card {
-  border: 1px solid rgba(134, 146, 221, 0.16);
+  border: 1px solid rgba(39, 100, 245, 0.14);
   background: rgba(255, 255, 255, 0.92);
   padding: 1.2rem;
   box-shadow: 0 18px 42px rgba(48, 61, 121, 0.06);
@@ -899,7 +899,7 @@ summary::-webkit-details-marker {
 
 .scheme-bot-request-card:hover {
   transform: translateY(-2px);
-  border-color: rgba(88, 76, 241, 0.22);
+  border-color: rgba(39, 100, 245, 0.22);
   box-shadow: 0 24px 48px rgba(48, 61, 121, 0.1);
 }
 
@@ -915,8 +915,8 @@ summary::-webkit-details-marker {
 }
 
 .scheme-bot-tag-primary {
-  background: rgba(88, 76, 241, 0.12);
-  color: #584cf1;
+  background: rgba(39, 100, 245, 0.1);
+  color: #245ee5;
 }
 
 .scheme-bot-tag-soft {

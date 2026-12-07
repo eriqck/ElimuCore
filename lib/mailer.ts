@@ -15,7 +15,7 @@ function getMailerConfig() {
   const secure =
     (process.env.SMTP_SECURE ?? `${port === 465}`).trim().toLowerCase() ===
     "true";
-  const fromName = process.env.SMTP_FROM_NAME?.trim() || "ELimuCore";
+  const fromName = process.env.SMTP_FROM_NAME?.trim() || "Kurevise";
   const fromEmail = process.env.SMTP_FROM_EMAIL?.trim() || user;
 
   if (!user || !pass) {

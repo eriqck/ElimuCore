@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-import logo from "@/assets/weblogo.png";
+import logo from "@/assets/kurevise-logo.png";
 
 type NavigationItem = {
   label: string;
@@ -61,7 +61,7 @@ export function MobileHeaderMenu({
       <button
         type="button"
         onClick={() => setOpen((current) => !current)}
-        className="flex h-11 w-11 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-800 shadow-sm transition hover:border-emerald-200 hover:bg-emerald-50 hover:text-emerald-700"
+        className="flex h-11 w-11 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-800 shadow-sm transition hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700"
         aria-expanded={open}
         aria-controls="mobile-header-menu"
         aria-label={open ? "Close menu" : "Open menu"}
@@ -77,10 +77,10 @@ export function MobileHeaderMenu({
           <div className="mb-4 flex items-center justify-center">
             <Image
               src={logo}
-              alt="ELimuCore"
-              width={180}
-              height={54}
-              className="h-10 w-auto"
+              alt="Kurevise — CBE Education Partner"
+              width={320}
+              height={98}
+              className="h-11 w-auto"
             />
           </div>
 
@@ -90,7 +90,7 @@ export function MobileHeaderMenu({
                 key={item.label}
                 href={item.href}
                 onClick={() => setOpen(false)}
-                className="block rounded-2xl px-4 py-3 text-sm font-semibold text-slate-700 transition hover:bg-emerald-50 hover:text-emerald-700"
+                className="block rounded-2xl px-4 py-3 text-sm font-semibold text-slate-700 transition hover:bg-blue-50 hover:text-blue-700"
               >
                 {item.label}
               </Link>
@@ -103,14 +103,14 @@ export function MobileHeaderMenu({
                 <Link
                   href="/account"
                   onClick={() => setOpen(false)}
-                  className="rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-center text-sm font-semibold text-emerald-700 transition hover:bg-emerald-100"
+                  className="rounded-2xl border border-blue-200 bg-blue-50 px-4 py-3 text-center text-sm font-semibold text-blue-700 transition hover:bg-blue-100"
                 >
                   My Account
                 </Link>
                 <Link
                   href="/classes"
                   onClick={() => setOpen(false)}
-                  className="rounded-2xl bg-emerald-500 px-4 py-3 text-center text-sm font-semibold text-white transition hover:bg-emerald-600"
+                  className="rounded-2xl bg-[#2764f5] px-4 py-3 text-center text-sm font-semibold text-white transition hover:bg-[#1d53d5]"
                 >
                   Self-Learning Junior Classes
                 </Link>
@@ -128,14 +128,14 @@ export function MobileHeaderMenu({
                 <Link
                   href="/login"
                   onClick={() => setOpen(false)}
-                  className="rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-center text-sm font-semibold text-emerald-700 transition hover:bg-emerald-100"
+                  className="rounded-2xl border border-blue-200 bg-blue-50 px-4 py-3 text-center text-sm font-semibold text-blue-700 transition hover:bg-blue-100"
                 >
                   Login
                 </Link>
                 <Link
                   href="/signup"
                   onClick={() => setOpen(false)}
-                  className="rounded-2xl bg-emerald-500 px-4 py-3 text-center text-sm font-semibold text-white transition hover:bg-emerald-600"
+                  className="rounded-2xl bg-[#2764f5] px-4 py-3 text-center text-sm font-semibold text-white transition hover:bg-[#1d53d5]"
                 >
                   Sign Up
                 </Link>

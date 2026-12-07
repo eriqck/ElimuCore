@@ -46,7 +46,6 @@ type SubjectUnit = {
 function text(en: string, sw: string): LocalizedText {
   return { en, sw };
 }
-
 function localize(value: LocalizedText, language: SchemeLanguage) {
   return language === "sw" ? value.sw : value.en;
 }
@@ -915,4 +914,3 @@ export async function generateSchemeDocumentContent(
     rows: buildRows(input)
   };
 }
-

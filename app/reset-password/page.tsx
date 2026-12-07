@@ -12,7 +12,7 @@ type ResetPasswordPageProps = {
 
 export const metadata: Metadata = {
   title: "Reset Password",
-  description: "Enter your ELimuCore OTP code and set a new password.",
+  description: "Enter your Kurevise OTP code and set a new password.",
   robots: {
     index: false,
     follow: false
@@ -48,7 +48,7 @@ export default async function ResetPasswordPage({
         ) : null}
 
         <form action="/auth/reset-password" method="post" className="grid gap-5">
-          <div className="border-b border-stone-300">
+          <div>
             <label htmlFor="email" className="sr-only">
               Email address
             </label>
@@ -59,11 +59,11 @@ export default async function ResetPasswordPage({
               defaultValue={email}
               placeholder="Email address"
               required
-              className="w-full border-0 bg-transparent px-1 py-3 text-base text-slate-900 outline-none placeholder:text-slate-400"
+              className="h-12 w-full rounded-lg border border-slate-200 bg-white px-4 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-[#2764f5] focus:ring-2 focus:ring-blue-100"
             />
           </div>
 
-          <div className="border-b border-stone-300">
+          <div>
             <label htmlFor="otp" className="sr-only">
               OTP code
             </label>
@@ -75,11 +75,11 @@ export default async function ResetPasswordPage({
               maxLength={6}
               placeholder="6-digit code"
               required
-              className="w-full border-0 bg-transparent px-1 py-3 text-base text-slate-900 outline-none placeholder:text-slate-400"
+              className="h-12 w-full rounded-lg border border-slate-200 bg-white px-4 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-[#2764f5] focus:ring-2 focus:ring-blue-100"
             />
           </div>
 
-          <div className="border-b border-stone-300">
+          <div>
             <label htmlFor="password" className="sr-only">
               New password
             </label>
@@ -90,11 +90,11 @@ export default async function ResetPasswordPage({
               minLength={8}
               placeholder="New password"
               required
-              className="w-full border-0 bg-transparent px-1 py-3 text-base text-slate-900 outline-none placeholder:text-slate-400"
+              className="h-12 w-full rounded-lg border border-slate-200 bg-white px-4 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-[#2764f5] focus:ring-2 focus:ring-blue-100"
             />
           </div>
 
-          <div className="border-b border-stone-300">
+          <div>
             <label htmlFor="confirm_password" className="sr-only">
               Confirm password
             </label>
@@ -105,13 +105,13 @@ export default async function ResetPasswordPage({
               minLength={8}
               placeholder="Confirm password"
               required
-              className="w-full border-0 bg-transparent px-1 py-3 text-base text-slate-900 outline-none placeholder:text-slate-400"
+              className="h-12 w-full rounded-lg border border-slate-200 bg-white px-4 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-[#2764f5] focus:ring-2 focus:ring-blue-100"
             />
           </div>
 
           <button
             type="submit"
-            className="mt-2 rounded-md bg-[#18b6cf] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#1099af]"
+            className="brand-button-primary mt-2 rounded-lg px-5 py-3 text-sm font-semibold text-white transition"
           >
             UPDATE PASSWORD
           </button>
@@ -119,7 +119,7 @@ export default async function ResetPasswordPage({
 
         <Link
           href="/forgot-password"
-          className="inline-flex items-center justify-center rounded-md bg-[#2ab249] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#23953d]"
+          className="brand-button-secondary inline-flex items-center justify-center rounded-lg px-5 py-3 text-sm font-semibold transition"
         >
           REQUEST NEW CODE
         </Link>
