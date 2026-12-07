@@ -5,7 +5,6 @@ import {
   serializeMarketingEvents
 } from "@/lib/marketing";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { createClient } from "@/lib/supabase/server";
 
 export async function POST(request: NextRequest) {
   const formData = await request.formData();
@@ -51,22 +50,12 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  const supabase = await createClient();
-  const { error: signInError } = await supabase.auth.signInWithPassword({
-    email,
-    password
-  });
-
-  if (signInError) {
-    return NextResponse.redirect(
-      new URL(
-        `/login?message=${encodeNotice("Account created. Sign in using your email and password.")}&next=${encodeURIComponent(next)}`,
-        request.url
-      )
-    );
-  }
-
-  const response = NextResponse.redirect(new URL(next, request.url));
+  const response = NextResponse.redirect(
+    new URL(
+      `/login?success=${encodeNotice("Your account was created successfully. Please sign in to continue.")}&next=${encodeURIComponent("/account")}`,
+      request.url
+    )
+  );
   response.cookies.set(
     marketingEventCookieName,
     serializeMarketingEvents([

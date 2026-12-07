@@ -8,6 +8,7 @@ type LoginPageProps = {
     error?: string;
     message?: string;
     next?: string;
+    success?: string;
   }>;
 };
 
@@ -29,6 +30,10 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
     typeof params.message === "string"
       ? decodeURIComponent(params.message)
       : "";
+  const success =
+    typeof params.success === "string"
+      ? decodeURIComponent(params.success)
+      : "";
 
   return (
     <AuthShell
@@ -44,6 +49,15 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
         {message ? (
           <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm font-medium text-amber-800">
             {message}
+          </div>
+        ) : null}
+
+        {success ? (
+          <div
+            role="status"
+            className="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-800"
+          >
+            {success}
           </div>
         ) : null}
 
