@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 type SafariChallenge = {
   prompt: string;
@@ -9,7 +9,9 @@ type SafariChallenge = {
   animalName: string;
   choices: number[];
   hint: string;
-  greeting: string;
+  voiceGreeting: string;
+  voiceAnimalClip: string;
+  hintClip: string;
 };
 
 const safariChallenges: SafariChallenge[] = [
@@ -20,7 +22,9 @@ const safariChallenges: SafariChallenge[] = [
     animalName: "Ellie the Elephant",
     choices: [2, 3, 4],
     hint: "Touch each elephant as you count: one, two, three!",
-    greeting: "Hello, explorer! I'm Ellie. Can you count my elephant friends?"
+    voiceGreeting: "elephantWelcome",
+    voiceAnimalClip: "elephantTap",
+    hintClip: "hintElephant"
   },
   {
     prompt: "How many colourful birds are flying above the trees?",
@@ -29,7 +33,9 @@ const safariChallenges: SafariChallenge[] = [
     animalName: "Pip the Parrot",
     choices: [3, 4, 5],
     hint: "Look up! Count each flying bird slowly.",
-    greeting: "Squawk! I'm Pip. Let's count the birds flying in the sky!"
+    voiceGreeting: "parrotWelcome",
+    voiceAnimalClip: "parrotTap",
+    hintClip: "hintParrot"
   },
   {
     prompt: "How many cheeky monkeys are playing in the forest?",
@@ -38,7 +44,9 @@ const safariChallenges: SafariChallenge[] = [
     animalName: "Momo the Monkey",
     choices: [4, 5, 6],
     hint: "Follow the monkeys one by one. How many can you see?",
-    greeting: "Ooh-ooh! I'm Momo. Help me count my monkey buddies!"
+    voiceGreeting: "monkeyWelcome",
+    voiceAnimalClip: "monkeyTap",
+    hintClip: "hintMonkey"
   }
 ];
 
@@ -53,6 +61,8 @@ export function SafariAdventure({
   const [answer, setAnswer] = useState<number | null>(null);
   const [hintOpen, setHintOpen] = useState(false);
   const [voiceOn, setVoiceOn] = useState(true);
+  const [voiceError, setVoiceError] = useState("");
+  const audioRef = useRef<HTMLAudioElement | null>(null);
   const [celebrating, setCelebrating] = useState(false);
   const challenge = safariChallenges[challengeIndex];
   const done = safariChallenges.every((_, index) => completedIndexes.includes(index));
@@ -62,26 +72,25 @@ export function SafariAdventure({
     [challenge.count]
   );
 
-  function speak(message: string) {
-    if (!voiceOn || typeof window === "undefined" || !("speechSynthesis" in window)) return;
-    window.speechSynthesis.cancel();
-    const utterance = new SpeechSynthesisUtterance(message);
-    utterance.lang = "en-KE";
-    utterance.rate = 0.88;
-    utterance.pitch = 1.12;
-    window.speechSynthesis.speak(utterance);
+  async function speak(clipId: string) {
+    if (!voiceOn) return;
+    setVoiceError("");
+    audioRef.current?.pause();
+
+    try {
+      // Start playback directly from the tap/click so mobile browsers allow audio.
+      // The API response is cached by the browser/CDN for reuse.
+      const player = new Audio(`/api/kids/voice?clip=${encodeURIComponent(clipId)}`);
+      player.preload = "auto";
+      audioRef.current = player;
+      await player.play();
+    } catch (error) {
+      setVoiceError(error instanceof Error ? error.message : "Teacher Monica's voice is unavailable.");
+    }
   }
 
-  useEffect(() => {
-    speak(challenge.greeting);
-    // Speak once when a new adventure stage is selected.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [challengeIndex]);
-
   useEffect(() => () => {
-    if (typeof window !== "undefined" && "speechSynthesis" in window) {
-      window.speechSynthesis.cancel();
-    }
+    audioRef.current?.pause();
   }, []);
 
   function chooseAnswer(choice: number) {
@@ -91,9 +100,9 @@ export function SafariAdventure({
       const next = [...new Set([...completedIndexes, challengeIndex])];
       onChallengeComplete(next);
       setCelebrating(true);
-      speak("Hooray! You did it! That is correct. You earned a safari star!");
+      void speak("correct");
     } else {
-      speak("Good try, little explorer. Let's count together and try again!");
+      void speak("tryAgain");
     }
   }
 
@@ -101,10 +110,12 @@ export function SafariAdventure({
     const nextIndex = safariChallenges.findIndex(
       (_, index) => !completedIndexes.includes(index)
     );
-    setChallengeIndex(nextIndex === -1 ? 0 : nextIndex);
+    const targetIndex = nextIndex === -1 ? 0 : nextIndex;
+    setChallengeIndex(targetIndex);
     setAnswer(null);
     setHintOpen(false);
     setCelebrating(false);
+    void speak(safariChallenges[targetIndex].voiceGreeting);
   }
 
   function restartAdventure() {
@@ -113,7 +124,7 @@ export function SafariAdventure({
     setAnswer(null);
     setHintOpen(false);
     setCelebrating(false);
-    speak("Let's go on another safari adventure!");
+    void speak("replay");
   }
 
   return (
@@ -127,11 +138,14 @@ export function SafariAdventure({
           </div>
           <button
             type="button"
-            onClick={() => setVoiceOn((value) => !value)}
+            onClick={() => {
+              if (voiceOn) audioRef.current?.pause();
+              setVoiceOn((value) => !value);
+            }}
             aria-pressed={voiceOn}
             className="rounded-full border border-white/30 bg-white/15 px-4 py-2 text-sm font-bold text-white transition hover:bg-white/25"
           >
-            {voiceOn ? "🔊 Voice on" : "🔇 Voice off"}
+            {voiceOn ? "🔊 Monica on" : "🔇 Monica off"}
           </button>
         </div>
       </div>
@@ -167,7 +181,7 @@ export function SafariAdventure({
               <div className="absolute bottom-3 left-1/2 -translate-x-1/2 text-2xl">🌼 🌱 🌼</div>
 
               <div className="absolute left-1/2 top-5 z-10 w-[85%] -translate-x-1/2 text-center sm:top-7">
-                <span className="inline-flex rounded-full border border-white/80 bg-white/85 px-4 py-2 text-xs font-extrabold text-emerald-800 shadow-sm sm:text-sm">Tap an animal to hear it talk!</span>
+                <span className="inline-flex rounded-full border border-white/80 bg-white/85 px-4 py-2 text-xs font-extrabold text-emerald-800 shadow-sm sm:text-sm">Tap an animal to hear Teacher Monica!</span>
               </div>
 
               <div className="absolute inset-x-0 bottom-12 z-10 flex items-end justify-center gap-1 px-3 sm:bottom-14 sm:gap-4">
@@ -175,7 +189,7 @@ export function SafariAdventure({
                   <button
                     key={item}
                     type="button"
-                    onClick={() => speak(`Hello! I'm a friendly ${challenge.animalName.split(" the ")[1]}. Can you count me?`)}
+                    onClick={() => void speak(challenge.voiceAnimalClip)}
                     aria-label={`Hear animal number ${item + 1}`}
                     className="safari-animal group relative rounded-2xl px-0.5 text-5xl drop-shadow-[0_9px_5px_rgba(30,70,45,0.2)] transition hover:scale-110 focus-visible:outline focus-visible:outline-4 focus-visible:outline-white sm:text-7xl"
                     style={{ animationDelay: `${item * 160}ms` }}
@@ -194,7 +208,7 @@ export function SafariAdventure({
                 <p className="text-xs font-extrabold uppercase tracking-widest text-emerald-700">Your animal guide</p>
                 <p className="mt-1 text-lg font-black text-slate-800">{challenge.animalName}</p>
               </div>
-              <button type="button" onClick={() => speak(challenge.greeting)} className="rounded-full border border-emerald-200 bg-emerald-50 px-4 py-2 text-sm font-extrabold text-emerald-800 hover:bg-emerald-100">🗣️ Talk to me</button>
+              <button type="button" onClick={() => void speak(challenge.voiceGreeting)} className="rounded-full border border-emerald-200 bg-emerald-50 px-4 py-2 text-sm font-extrabold text-emerald-800 hover:bg-emerald-100">🗣️ Talk to Teacher Monica</button>
             </div>
 
             <div className="mt-5 rounded-3xl bg-[#f0faf5] p-5 sm:p-6">
@@ -220,10 +234,11 @@ export function SafariAdventure({
                 {alreadyDone && !celebrating && <p className="font-bold text-emerald-700">You have already earned this safari star! ⭐</p>}
               </div>
               <div className="mt-2 flex flex-wrap justify-center gap-3">
-                <button type="button" onClick={() => { setHintOpen((value) => !value); speak(challenge.hint); }} className="rounded-full border border-slate-200 bg-white px-5 py-2.5 text-sm font-bold text-slate-600 hover:bg-slate-50">{hintOpen ? "Hide my hint" : "💡 Give me a hint"}</button>
+                <button type="button" onClick={() => { setHintOpen((value) => !value); void speak(challenge.hintClip); }} className="rounded-full border border-slate-200 bg-white px-5 py-2.5 text-sm font-bold text-slate-600 hover:bg-slate-50">{hintOpen ? "Hide my hint" : "💡 Give me a hint"}</button>
                 {(celebrating || alreadyDone) && <button type="button" onClick={nextAdventure} className="rounded-full bg-[#176b58] px-6 py-2.5 text-sm font-extrabold text-white hover:bg-[#105440]">Next adventure →</button>}
               </div>
               {hintOpen && <p className="mt-4 rounded-2xl bg-amber-50 p-4 text-center text-sm font-semibold text-amber-900">💡 {challenge.hint}</p>}
+              {voiceError && <p role="status" className="mt-3 text-center text-xs font-semibold text-rose-600">{voiceError}</p>}
             </div>
           </>
         )}
