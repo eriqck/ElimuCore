@@ -76,6 +76,7 @@ export function SafariAdventure({
   async function speak(clipId: string) {
     if (!voiceOn) return;
     setVoiceError("");
+    audioRef.current?.pause();
 
     try {
       let audioUrl = audioCacheRef.current.get(clipId);
@@ -91,7 +92,7 @@ export function SafariAdventure({
         audioCacheRef.current.set(clipId, audioUrl);
       }
 
-      audioRef.current?.pause();
+      if (!voiceOn) return;
       const player = new Audio(audioUrl);
       audioRef.current = player;
       await player.play();
@@ -151,10 +152,10 @@ export function SafariAdventure({
           </div>
           <button
             type="button"
-            onClick={() => setVoiceOn((value) => {
-              if (value) audioRef.current?.pause();
-              return !value;
-            })}
+            onClick={() => {
+              if (voiceOn) audioRef.current?.pause();
+              setVoiceOn((value) => !value);
+            }}
             aria-pressed={voiceOn}
             className="rounded-full border border-white/30 bg-white/15 px-4 py-2 text-sm font-bold text-white transition hover:bg-white/25"
           >
