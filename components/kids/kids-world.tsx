@@ -62,7 +62,7 @@ export function KidsWorld({ isPremium, isAuthenticated }: { isPremium: boolean; 
         const saved = (body.progress ?? []).find((item: { game_slug: string }) => item.game_slug === "counting-safari");
         const indexes = saved?.progress?.challengeIndexes;
         if (!cancelled && Array.isArray(indexes)) {
-          setCompleted(indexes.filter((value: unknown) => Number.isInteger(value) && Number(value) >= 0 && Number(value) < challenges.length));
+          setCompleted(indexes.filter((value: unknown) => Number.isInteger(value) && Number(value) >= 0 && Number(value) < 3));
         }
       })
       .catch((error: Error) => {
