@@ -18,18 +18,54 @@ export default async function AdminPage() {
   const stats = await getAdminDashboardStats();
 
   const cards = [
-    { label: "Users", value: String(stats.users), color: "from-[#2764f5] to-[#4380ff]" },
+    {
+      label: "Users",
+      value: String(stats.users),
+      href: "/admin/users",
+      color: "from-[#2764f5] to-[#4380ff]"
+    },
     {
       label: "Users By Role",
       value: `member: ${stats.members}\nadmin: ${stats.admins}`,
+      href: "/admin/users?view=roles",
       color: "from-[#05a9c5] to-[#19c1d1]"
     },
-    { label: "Active Subscriptions", value: String(stats.activeSubscriptions), color: "from-[#8054e9] to-[#9875f1]" },
-    { label: "Revenue Kes", value: String(stats.revenueKes), color: "from-[#13aa68] to-[#51c584]" },
-    { label: "Trials", value: "0", color: "from-[#2764f5] to-[#4380ff]" },
-    { label: "Failed Payments", value: String(stats.failedPayments), color: "from-[#05a9c5] to-[#19c1d1]" },
-    { label: "Pending Payments", value: String(stats.pendingPayments), color: "from-[#8054e9] to-[#9875f1]" },
-    { label: "Resources", value: String(stats.resources), color: "from-[#13aa68] to-[#51c584]" },
+    {
+      label: "Active Subscriptions",
+      value: String(stats.activeSubscriptions),
+      href: "/admin/subscriptions?status=active",
+      color: "from-[#8054e9] to-[#9875f1]"
+    },
+    {
+      label: "Revenue Kes",
+      value: String(stats.revenueKes),
+      href: "/admin/payments?status=success&type=membership",
+      color: "from-[#13aa68] to-[#51c584]"
+    },
+    {
+      label: "Trials",
+      value: "0",
+      href: "/admin/subscriptions?status=trial",
+      color: "from-[#2764f5] to-[#4380ff]"
+    },
+    {
+      label: "Failed Payments",
+      value: String(stats.failedPayments),
+      href: "/admin/payments?status=failed",
+      color: "from-[#05a9c5] to-[#19c1d1]"
+    },
+    {
+      label: "Pending Payments",
+      value: String(stats.pendingPayments),
+      href: "/admin/payments?status=initialized",
+      color: "from-[#8054e9] to-[#9875f1]"
+    },
+    {
+      label: "Resources",
+      value: String(stats.resources),
+      href: "/admin/resources",
+      color: "from-[#13aa68] to-[#51c584]"
+    },
     {
       label: "Revenue By Product",
       value: stats.revenueByProduct.length
@@ -37,11 +73,13 @@ export default async function AdminPage() {
             .map(([product, values]) => `${product}: ${values.revenueKes}`)
             .join("\n")
         : "0",
+      href: "/admin/payments?view=products",
       color: "from-[#2764f5] to-[#4380ff]"
     },
     {
       label: "One Time Sales",
       value: `sales: ${stats.oneTimeSales}\nrevenue kes: ${stats.oneTimeRevenueKes}`,
+      href: "/admin/payments?type=one-time&status=success",
       color: "from-[#05a9c5] to-[#19c1d1]"
     }
   ] as const;
@@ -86,19 +124,28 @@ export default async function AdminPage() {
 
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {cards.map((card, index) => (
-            <article
+            <Link
               key={card.label}
-              className={`rounded-xl bg-gradient-to-br ${card.color} p-4 text-white shadow-[0_12px_28px_rgba(23,42,69,0.1)] ${
-                index < 4 || index > 7 ? "min-h-[132px]" : "min-h-[94px]"
-              }`}
+              href={card.href}
+              aria-label={`View ${card.label} details`}
+              className="group block rounded-xl focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#2764f5]/30"
             >
-              <p className="text-[10px] font-bold tracking-wide text-white/85">
-                {card.label}
-              </p>
-              <p className="font-display mt-3 whitespace-pre-line text-2xl font-semibold leading-tight">
-                {card.value}
-              </p>
-            </article>
+              <article
+                className={`flex h-full flex-col rounded-xl bg-gradient-to-br ${card.color} p-4 text-white shadow-[0_12px_28px_rgba(23,42,69,0.1)] transition duration-200 group-hover:-translate-y-1 group-hover:shadow-[0_18px_36px_rgba(23,42,69,0.18)] ${
+                  index < 4 || index > 7 ? "min-h-[132px]" : "min-h-[94px]"
+                }`}
+              >
+                <p className="text-[10px] font-bold tracking-wide text-white/85">
+                  {card.label}
+                </p>
+                <p className="font-display mt-3 whitespace-pre-line text-2xl font-semibold leading-tight">
+                  {card.value}
+                </p>
+                <span className="mt-auto pt-3 text-[10px] font-bold uppercase tracking-wide text-white/75">
+                  View details <span aria-hidden="true">→</span>
+                </span>
+              </article>
+            </Link>
           ))}
         </div>
       </section>

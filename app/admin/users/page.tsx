@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { requireAdminMember } from "@/lib/admin";
+import { getAllAdminRows } from "@/lib/admin-list";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { sendAdminEmail } from "./actions";
 
@@ -8,6 +9,9 @@ type AdminUsersPageProps = {
   searchParams?: Promise<{
     sent?: string;
     error?: string;
+    role?: string;
+    view?: string;
+    page?: string;
   }>;
 };
 
@@ -37,6 +41,7 @@ export const metadata: Metadata = {
 };
 
 export const dynamic = "force-dynamic";
+const PAGE_SIZE = 50;
 
 function isMembershipActive(membership: MembershipRow) {
   if (membership.status !== "active") {
@@ -82,36 +87,74 @@ function getEmailError(error: string) {
   }
 }
 
+function usersPageHref(role: string, page: number, viewRoles: boolean) {
+  const params = new URLSearchParams();
+  if (role !== "all") {
+    params.set("role", role);
+  }
+  if (viewRoles) {
+    params.set("view", "roles");
+  }
+  if (page > 1) {
+    params.set("page", String(page));
+  }
+  const query = params.toString();
+  return `/admin/users${query ? `?${query}` : ""}`;
+}
+
 export default async function AdminUsersPage({
   searchParams
 }: AdminUsersPageProps) {
   await requireAdminMember("/admin/users");
-  const [params, profilesResponse, membershipsResponse] = await Promise.all([
-    searchParams ?? Promise.resolve({ sent: undefined, error: undefined }),
-    createAdminClient()
-      .from("profiles")
-      .select("id, email, full_name, role, created_at")
-      .order("created_at", { ascending: false }),
-    createAdminClient()
-      .from("memberships")
-      .select("user_id, plan_slug, status, starts_at, expires_at, created_at")
-      .order("created_at", { ascending: false })
+  const supabase = createAdminClient();
+  const [params, users, memberships] = await Promise.all([
+    searchParams ??
+      Promise.resolve({
+        sent: undefined,
+        error: undefined,
+        role: undefined,
+        view: undefined,
+        page: undefined
+      }),
+    getAllAdminRows<ProfileRow>(
+      (from, to) =>
+        supabase
+          .from("profiles")
+          .select("id, email, full_name, role, created_at")
+          .order("created_at", { ascending: false })
+          .range(from, to),
+      "admin user directory"
+    ),
+    getAllAdminRows<MembershipRow>(
+      (from, to) =>
+        supabase
+          .from("memberships")
+          .select("user_id, plan_slug, status, starts_at, expires_at, created_at")
+          .order("created_at", { ascending: false })
+          .range(from, to),
+      "user membership details"
+    )
   ]);
-
-  if (profilesResponse.error) {
-    throw new Error(
-      `Could not load admin user directory: ${profilesResponse.error.message}`
-    );
-  }
-
-  if (membershipsResponse.error) {
-    throw new Error(
-      `Could not load user membership details: ${membershipsResponse.error.message}`
-    );
-  }
-
-  const users = (profilesResponse.data ?? []) as ProfileRow[];
-  const memberships = (membershipsResponse.data ?? []) as MembershipRow[];
+  const roleFilter =
+    params.role === "member" || params.role === "admin" ? params.role : "all";
+  const viewRoles = params.view === "roles";
+  const requestedPage = Number.parseInt(params.page ?? "1", 10);
+  const page =
+    Number.isInteger(requestedPage) && requestedPage > 0 ? requestedPage : 1;
+  const filteredUsers =
+    roleFilter === "all"
+      ? users
+      : users.filter((user) => user.role === roleFilter);
+  const pageCount = Math.max(1, Math.ceil(filteredUsers.length / PAGE_SIZE));
+  const currentPage = Math.min(page, pageCount);
+  const visibleUsers = filteredUsers.slice(
+    (currentPage - 1) * PAGE_SIZE,
+    currentPage * PAGE_SIZE
+  );
+  const roleCounts = {
+    member: users.filter((user) => user.role !== "admin").length,
+    admin: users.filter((user) => user.role === "admin").length
+  };
   const membershipsByUserId = new Map<string, MembershipRow[]>();
 
   for (const membership of memberships) {
@@ -142,9 +185,51 @@ export default async function AdminUsersPage({
             </h1>
           </div>
           <p className="text-sm font-semibold text-slate-500">
-            {users.length} user{users.length === 1 ? "" : "s"}
+            {filteredUsers.length} user{filteredUsers.length === 1 ? "" : "s"}
           </p>
         </div>
+
+        {viewRoles ? (
+          <div className="mt-5 grid gap-3 sm:grid-cols-2">
+            {(["member", "admin"] as const).map((role) => (
+              <Link
+                key={role}
+                href={usersPageHref(role, 1, true)}
+                className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition hover:border-[#c6d6ff] hover:shadow-md"
+              >
+                <p className="text-xs font-bold uppercase tracking-wide text-slate-500">
+                  {role === "member" ? "Members" : "Admins"}
+                </p>
+                <p className="mt-2 text-2xl font-bold text-slate-950">
+                  {roleCounts[role]}
+                </p>
+                <p className="mt-1 text-xs font-semibold text-[#2764f5]">
+                  View {role} accounts →
+                </p>
+              </Link>
+            ))}
+          </div>
+        ) : null}
+
+        <nav
+          aria-label="Filter users by role"
+          className="mt-5 flex flex-wrap gap-2"
+        >
+          {(["all", "member", "admin"] as const).map((role) => (
+            <Link
+              key={role}
+              href={usersPageHref(role, 1, viewRoles)}
+              aria-current={roleFilter === role ? "page" : undefined}
+              className={`rounded-full border px-3 py-1.5 text-xs font-bold capitalize transition ${
+                roleFilter === role
+                  ? "border-[#2764f5] bg-[#2764f5] text-white"
+                  : "border-slate-200 bg-white text-slate-600 hover:border-[#c6d6ff] hover:text-[#245ee5]"
+              }`}
+            >
+              {role === "all" ? "All users" : role}
+            </Link>
+          ))}
+        </nav>
 
         {params.sent === "1" ? (
           <div
@@ -163,9 +248,9 @@ export default async function AdminUsersPage({
           </div>
         ) : null}
 
-        {users.length > 0 ? (
+        {visibleUsers.length > 0 ? (
           <ul className="mt-6 grid gap-4">
-            {users.map((user) => {
+            {visibleUsers.map((user) => {
               const userMemberships = membershipsByUserId.get(user.id) ?? [];
               const currentMembership =
                 userMemberships.find(isMembershipActive) ??
@@ -270,9 +355,37 @@ export default async function AdminUsersPage({
           </ul>
         ) : (
           <p className="mt-6 rounded-xl border border-slate-200 bg-white p-6 text-sm text-slate-600">
-            No users found.
+            No users match this role filter.
           </p>
         )}
+
+        {pageCount > 1 ? (
+          <div className="mt-5 flex items-center justify-between rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm">
+            <p className="text-slate-600">
+              Showing {(currentPage - 1) * PAGE_SIZE + 1}-
+              {Math.min(currentPage * PAGE_SIZE, filteredUsers.length)} of{" "}
+              {filteredUsers.length}
+            </p>
+            <div className="flex gap-2">
+              {currentPage > 1 ? (
+                <Link
+                  href={usersPageHref(roleFilter, currentPage - 1, viewRoles)}
+                  className="rounded-lg border border-slate-200 px-3 py-1.5 font-semibold hover:border-[#2764f5] hover:text-[#245ee5]"
+                >
+                  Previous
+                </Link>
+              ) : null}
+              {currentPage < pageCount ? (
+                <Link
+                  href={usersPageHref(roleFilter, currentPage + 1, viewRoles)}
+                  className="rounded-lg border border-slate-200 px-3 py-1.5 font-semibold hover:border-[#2764f5] hover:text-[#245ee5]"
+                >
+                  Next
+                </Link>
+              ) : null}
+            </div>
+          </div>
+        ) : null}
       </section>
     </main>
   );
