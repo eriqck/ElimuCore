@@ -114,7 +114,7 @@ export function MobileHeaderMenu({
                 >
                   Self-Learning Junior Classes
                 </Link>
-                <form action="/auth/signout" method="post" onSubmit={() => setOpen(false)}>
+                <form action="/auth/signout" method="post">
                   <button
                     type="submit"
                     className="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
