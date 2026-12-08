@@ -11,5 +11,5 @@ export default async function KidsPage() {
   const memberContext = await getCurrentMemberContext();
   const isPremium = hasPremiumAccess(memberContext);
 
-  return <KidsWorld isPremium={isPremium} />;
+  return <KidsWorld isPremium={isPremium} isAuthenticated={Boolean(memberContext.user)} />;
 }
