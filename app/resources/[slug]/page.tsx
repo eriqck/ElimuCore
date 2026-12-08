@@ -202,10 +202,6 @@ export default async function ResourceDetailPage({
               <h3 className="text-lg font-bold tracking-tight text-slate-900">
                 Join Kurevise membership to access this material
               </h3>
-              <p className="mt-3 text-sm leading-7 text-slate-700">
-                You can view this resource preview, but an active membership is
-                required to download its materials.
-              </p>
               <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                 {!memberContext.user ? (
                   <>
