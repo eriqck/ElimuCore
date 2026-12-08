@@ -3,11 +3,13 @@ import type { Metadata } from "next";
 import { requireAdminMember } from "@/lib/admin";
 import { gradeOptions, learningAreas } from "@/lib/resource-filters";
 import { getLibraryFilters } from "@/lib/resources";
-import { createResourceDraft } from "./actions";
+import { createAdminResourceDraftClient } from "@/lib/supabase/admin";
+import { approveResourceDraft, createResourceDraft } from "./actions";
 
 type AdminUploadPageProps = {
   searchParams?: Promise<{
     saved?: string;
+    approved?: string;
     error?: string;
   }>;
 };
@@ -27,11 +29,25 @@ export default async function AdminUploadPage({
 }: AdminUploadPageProps) {
   await requireAdminMember("/admin/upload");
   const [params, filters] = await Promise.all([
-    searchParams ?? Promise.resolve({ saved: undefined, error: undefined }),
+    searchParams ??
+      Promise.resolve({ saved: undefined, approved: undefined, error: undefined }),
     getLibraryFilters()
   ]);
+  const { data: drafts, error: draftsError } = await createAdminResourceDraftClient()
+    .from("resources")
+    .select(
+      "id, slug, title, school_level_slug, category_slug, subject, created_at"
+    )
+    .eq("published", false)
+    .order("created_at", { ascending: false });
+
+  if (draftsError) {
+    throw new Error(`Could not load saved resource drafts: ${draftsError.message}`);
+  }
+
   const error = typeof params.error === "string" ? params.error : "";
   const saved = params.saved === "1";
+  const approved = params.approved === "1";
 
   return (
     <main className="min-h-screen bg-white px-5 py-5 sm:px-7 lg:px-10">
@@ -59,6 +75,14 @@ export default async function AdminUploadPage({
               Draft saved. You can continue adding resources.
             </div>
           ) : null}
+          {approved ? (
+            <div
+              role="status"
+              className="mt-5 rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-xs font-semibold text-emerald-800"
+            >
+              Draft approved and published in its category.
+            </div>
+          ) : null}
           {error ? (
             <div
               role="alert"
@@ -66,7 +90,9 @@ export default async function AdminUploadPage({
             >
               {error === "invalid"
                 ? "Check the title, grade, learning area, resource type, and description, then try again."
-                : "The draft could not be saved. Please try again or contact support."}
+                : error === "approve"
+                  ? "The draft could not be approved. It may have already been approved; refresh and check the list."
+                  : "The draft could not be saved. Please try again or contact support."}
             </div>
           ) : null}
 
@@ -159,6 +185,89 @@ export default async function AdminUploadPage({
               Save draft <span aria-hidden="true">→</span>
             </button>
           </form>
+        </section>
+
+        <section
+          id="drafts"
+          className="mt-6 scroll-mt-6 rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7"
+        >
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#8054e9]">
+                Resource management
+              </p>
+              <h2 className="font-display mt-2 text-2xl font-semibold text-[#172a45]">
+                Saved drafts
+              </h2>
+            </div>
+            <p className="text-xs font-semibold text-slate-500">
+              {drafts.length} draft{drafts.length === 1 ? "" : "s"}
+            </p>
+          </div>
+
+          {drafts.length > 0 ? (
+            <ul className="mt-5 divide-y divide-slate-100">
+              {drafts.map((draft) => {
+                const level =
+                  filters.levels.find(
+                    (item) => item.slug === draft.school_level_slug
+                  )?.title ?? draft.school_level_slug;
+                const category =
+                  filters.categories.find(
+                    (item) => item.slug === draft.category_slug
+                  )?.name ?? draft.category_slug;
+
+                return (
+                  <li
+                    key={draft.id}
+                    className="flex flex-col gap-2 py-4 first:pt-0 last:pb-0 sm:flex-row sm:items-center sm:justify-between"
+                  >
+                    <div className="min-w-0">
+                      <h3 className="break-words text-sm font-semibold text-slate-900">
+                        {draft.title}
+                      </h3>
+                      <p className="mt-1 text-xs text-slate-600">
+                        {level} · {draft.subject} · {category}
+                      </p>
+                      <p className="mt-1 break-all font-mono text-[10px] text-slate-400">
+                        {draft.slug}
+                      </p>
+                    </div>
+                    <div className="flex shrink-0 flex-wrap items-center gap-3">
+                      <span className="rounded-full bg-amber-50 px-3 py-1 text-[10px] font-bold uppercase tracking-wide text-amber-700">
+                        Draft
+                      </span>
+                      <time
+                        dateTime={draft.created_at}
+                        className="text-xs text-slate-500"
+                      >
+                        {new Intl.DateTimeFormat("en-KE", {
+                          dateStyle: "medium"
+                        }).format(new Date(draft.created_at))}
+                      </time>
+                      <form action={approveResourceDraft}>
+                        <input
+                          type="hidden"
+                          name="resource_id"
+                          value={draft.id}
+                        />
+                        <button
+                          type="submit"
+                          className="rounded-lg bg-emerald-600 px-3 py-2 text-xs font-bold text-white transition hover:bg-emerald-700"
+                        >
+                          Approve
+                        </button>
+                      </form>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          ) : (
+            <p className="mt-4 rounded-lg bg-slate-50 px-4 py-5 text-sm text-slate-600">
+              No saved drafts yet. Resources you save will appear here.
+            </p>
+          )}
         </section>
       </div>
     </main>

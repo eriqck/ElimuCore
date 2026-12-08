@@ -85,5 +85,48 @@ export async function createResourceDraft(formData: FormData) {
     redirect("/admin/upload?error=save");
   }
 
-  redirect("/admin/upload?saved=1");
+  redirect("/admin/upload?saved=1#drafts");
+}
+
+export async function approveResourceDraft(formData: FormData) {
+  const memberContext = await getCurrentMemberContext();
+
+  if (!memberContext.user) {
+    redirect(`/login?next=${encodeURIComponent("/admin/upload#drafts")}`);
+  }
+
+  if (!hasAdminAccess(memberContext.profile)) {
+    redirect("/account");
+  }
+
+  const resourceId = getValue(formData, "resource_id");
+  if (
+    !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(
+      resourceId
+    )
+  ) {
+    redirect("/admin/upload?error=approve#drafts");
+  }
+
+  const { data, error } = await createAdminResourceDraftClient()
+    .from("resources")
+    .update({ published: true })
+    .eq("id", resourceId)
+    .eq("published", false)
+    .select("id")
+    .maybeSingle();
+
+  if (error) {
+    console.error("Could not approve admin resource draft.", {
+      code: error.code,
+      message: error.message
+    });
+    redirect("/admin/upload?error=approve#drafts");
+  }
+
+  if (!data) {
+    redirect("/admin/upload?error=approve#drafts");
+  }
+
+  redirect("/admin/upload?approved=1#drafts");
 }
