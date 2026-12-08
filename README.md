@@ -44,7 +44,7 @@ copy .env.example .env.local
 
 - Open the Supabase SQL editor
 - Run the SQL files in [supabase/migrations](./supabase/migrations/) in filename order.
-- Include `202612080001_resource_catalog_management.sql` to enable resource covers and admin file management.
+- Include `202612080001_resource_catalog_management.sql` to enable resource covers and admin file management.\n- Include `202612080002_kids_world_progress.sql` to enable parent-owned Kids World profiles and saved game progress.
 
 5. Start the app:
 
