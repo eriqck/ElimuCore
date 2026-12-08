@@ -63,7 +63,6 @@ export function SafariAdventure({
   const [voiceOn, setVoiceOn] = useState(true);
   const [voiceError, setVoiceError] = useState("");
   const audioRef = useRef<HTMLAudioElement | null>(null);
-  const audioCacheRef = useRef<Map<string, string>>(new Map());
   const [celebrating, setCelebrating] = useState(false);
   const challenge = safariChallenges[challengeIndex];
   const done = safariChallenges.every((_, index) => completedIndexes.includes(index));
@@ -79,21 +78,10 @@ export function SafariAdventure({
     audioRef.current?.pause();
 
     try {
-      let audioUrl = audioCacheRef.current.get(clipId);
-      if (!audioUrl) {
-        const response = await fetch(`/api/kids/voice?clip=${encodeURIComponent(clipId)}`, {
-          cache: "force-cache"
-        });
-        if (!response.ok) {
-          const body = await response.json().catch(() => ({}));
-          throw new Error(body.error || "Teacher Monica's voice is unavailable.");
-        }
-        audioUrl = URL.createObjectURL(await response.blob());
-        audioCacheRef.current.set(clipId, audioUrl);
-      }
-
-      if (!voiceOn) return;
-      const player = new Audio(audioUrl);
+      // Start playback directly from the tap/click so mobile browsers allow audio.
+      // The API response is cached by the browser/CDN for reuse.
+      const player = new Audio(`/api/kids/voice?clip=${encodeURIComponent(clipId)}`);
+      player.preload = "auto";
       audioRef.current = player;
       await player.play();
     } catch (error) {
@@ -103,8 +91,6 @@ export function SafariAdventure({
 
   useEffect(() => () => {
     audioRef.current?.pause();
-    audioCacheRef.current.forEach((url) => URL.revokeObjectURL(url));
-    audioCacheRef.current.clear();
   }, []);
 
   function chooseAnswer(choice: number) {
