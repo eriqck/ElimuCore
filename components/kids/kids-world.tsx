@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 type Challenge = {
   prompt: string;
@@ -10,17 +10,31 @@ type Challenge = {
   hint: string;
 };
 
+type ChildProfile = {
+  id: string;
+  display_name: string;
+  avatar_key: string;
+  learning_stage: string | null;
+};
+
 const challenges: Challenge[] = [
   { prompt: "How many butterflies can you see?", count: 3, emoji: "🦋", choices: [2, 3, 4], hint: "Touch each butterfly and count slowly." },
   { prompt: "How many elephants are on the path?", count: 4, emoji: "🐘", choices: [3, 4, 5], hint: "Point to each elephant as you count." },
   { prompt: "How many bright yellow stars are there?", count: 5, emoji: "⭐", choices: [4, 5, 6], hint: "Let's count all the stars together." }
 ];
 
-export function KidsWorld({ isPremium }: { isPremium: boolean }) {
+export function KidsWorld({ isPremium, isAuthenticated }: { isPremium: boolean; isAuthenticated: boolean }) {
   const [challengeIndex, setChallengeIndex] = useState(0);
   const [selected, setSelected] = useState<number | null>(null);
   const [completed, setCompleted] = useState<number[]>([]);
   const [showHint, setShowHint] = useState(false);
+  const [profiles, setProfiles] = useState<ChildProfile[]>([]);
+  const [selectedProfileId, setSelectedProfileId] = useState("");
+  const [newName, setNewName] = useState("");
+  const [profileBusy, setProfileBusy] = useState(false);
+  const [profileMessage, setProfileMessage] = useState("");
+  const [progressMessage, setProgressMessage] = useState("");
+  const [profilesLoading, setProfilesLoading] = useState(isAuthenticated);
   const challenge = challenges[challengeIndex];
   const isCorrect = selected === challenge.count;
   const finished = completed.length === challenges.length;
@@ -30,11 +44,111 @@ export function KidsWorld({ isPremium }: { isPremium: boolean }) {
     [challenge.count]
   );
 
+  useEffect(() => {
+    if (!isAuthenticated) {
+      setProfilesLoading(false);
+      return;
+    }
+
+    let cancelled = false;
+    fetch("/api/kids/profiles", { cache: "no-store" })
+      .then(async (response) => {
+        const body = await response.json();
+        if (!response.ok) throw new Error(body.error || "Could not load profiles.");
+        if (!cancelled) {
+          const nextProfiles = (body.profiles ?? []) as ChildProfile[];
+          setProfiles(nextProfiles);
+          setSelectedProfileId((current) => current || nextProfiles[0]?.id || "");
+        }
+      })
+      .catch((error: Error) => {
+        if (!cancelled) setProfileMessage(error.message);
+      })
+      .finally(() => {
+        if (!cancelled) setProfilesLoading(false);
+      });
+
+    return () => { cancelled = true; };
+  }, [isAuthenticated]);
+
+  useEffect(() => {
+    if (!isAuthenticated || !selectedProfileId) {
+      setCompleted([]);
+      return;
+    }
+
+    let cancelled = false;
+    fetch(`/api/kids/progress?childProfileId=${encodeURIComponent(selectedProfileId)}`, { cache: "no-store" })
+      .then(async (response) => {
+        const body = await response.json();
+        if (!response.ok) throw new Error(body.error || "Could not load saved progress.");
+        const saved = (body.progress ?? []).find((item: { game_slug: string }) => item.game_slug === "counting-safari");
+        const indexes = saved?.progress?.challengeIndexes;
+        if (!cancelled && Array.isArray(indexes)) {
+          setCompleted(indexes.filter((value: unknown) => Number.isInteger(value) && Number(value) >= 0 && Number(value) < challenges.length));
+        }
+      })
+      .catch((error: Error) => {
+        if (!cancelled) setProgressMessage(error.message);
+      });
+
+    return () => { cancelled = true; };
+  }, [isAuthenticated, selectedProfileId]);
+
+  async function createProfile(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!newName.trim()) return;
+    setProfileBusy(true);
+    setProfileMessage("");
+    try {
+      const response = await fetch("/api/kids/profiles", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ displayName: newName.trim(), avatarKey: "ellie" })
+      });
+      const body = await response.json();
+      if (!response.ok) throw new Error(body.error || "Could not create profile.");
+      setProfiles((current) => [...current, body.profile as ChildProfile]);
+      setSelectedProfileId(body.profile.id);
+      setNewName("");
+      setProfileMessage("Child profile created. Learning progress will be saved to this profile.");
+    } catch (error) {
+      setProfileMessage(error instanceof Error ? error.message : "Could not create profile.");
+    } finally {
+      setProfileBusy(false);
+    }
+  }
+
+  async function saveProgress(nextCompleted: number[]) {
+    if (!isAuthenticated || !selectedProfileId) return;
+    setProgressMessage("Saving progress…");
+    try {
+      const response = await fetch("/api/kids/progress", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          childProfileId: selectedProfileId,
+          gameSlug: "counting-safari",
+          completedChallenges: nextCompleted.length,
+          stars: nextCompleted.length,
+          progress: { challengeIndexes: nextCompleted }
+        })
+      });
+      const body = await response.json();
+      if (!response.ok) throw new Error(body.error || "Could not save progress.");
+      setProgressMessage("Progress saved ✓");
+    } catch (error) {
+      setProgressMessage(error instanceof Error ? error.message : "Progress could not be saved.");
+    }
+  }
+
   function chooseAnswer(answer: number) {
     if (completed.includes(challengeIndex)) return;
     setSelected(answer);
     if (answer === challenge.count) {
-      setCompleted((current) => current.includes(challengeIndex) ? current : [...current, challengeIndex]);
+      const nextCompleted = [...completed, challengeIndex];
+      setCompleted(nextCompleted);
+      void saveProgress(nextCompleted);
     }
   }
 
@@ -49,7 +163,16 @@ export function KidsWorld({ isPremium }: { isPremium: boolean }) {
     setSelected(null);
     setCompleted([]);
     setShowHint(false);
+    if (isAuthenticated && selectedProfileId) {
+      void saveProgress([]);
+    }
   }
+
+  useEffect(() => {
+    setChallengeIndex(0);
+    setSelected(null);
+    setShowHint(false);
+  }, [selectedProfileId]);
 
   return (
     <main className="min-h-screen bg-[#fffaf0] text-[#26334a]">
@@ -97,7 +220,40 @@ export function KidsWorld({ isPremium }: { isPremium: boolean }) {
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
+      <section className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
+        <div className="rounded-3xl border border-violet-100 bg-white p-5 shadow-sm sm:p-6">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-violet-700">Little learner profile</p>
+              <h2 className="mt-1 text-xl font-black">Who is playing today?</h2>
+            </div>
+            {isAuthenticated ? <span className="rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-700">Parent account connected</span> : <a href="/login?next=%2Fkids" className="rounded-full bg-[#8b1038] px-4 py-2 text-sm font-bold text-white">Sign in to save progress</a>}
+          </div>
+          {isAuthenticated && (
+            <>
+              {profilesLoading ? <p className="mt-4 text-sm text-slate-500">Loading child profiles…</p> : (
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {profiles.map((profile) => (
+                    <button key={profile.id} onClick={() => setSelectedProfileId(profile.id)} className={`rounded-full border px-4 py-2 text-sm font-bold transition ${selectedProfileId === profile.id ? "border-violet-500 bg-violet-50 text-violet-800" : "border-slate-200 bg-white text-slate-600"}`}>
+                      {profile.avatar_key === "ellie" ? "🧒" : "🌟"} {profile.display_name}
+                    </button>
+                  ))}
+                  {profiles.length === 0 && <p className="text-sm text-slate-500">Create a profile to keep each child's stars and learning progress separate.</p>}
+                </div>
+              )}
+              <form onSubmit={createProfile} className="mt-4 flex flex-col gap-2 sm:flex-row">
+                <label htmlFor="child-name" className="sr-only">Child's first name or nickname</label>
+                <input id="child-name" value={newName} onChange={(event) => setNewName(event.target.value)} maxLength={40} placeholder="Child's first name or nickname" className="min-h-11 flex-1 rounded-xl border border-slate-200 px-4 text-sm outline-none focus:border-violet-400 focus:ring-2 focus:ring-violet-100" />
+                <button disabled={profileBusy || !newName.trim()} className="rounded-xl bg-violet-700 px-5 py-3 text-sm font-extrabold text-white disabled:opacity-50">{profileBusy ? "Creating…" : "＋ Add child"}</button>
+              </form>
+              {profileMessage && <p aria-live="polite" className="mt-2 text-sm text-slate-600">{profileMessage}</p>}
+              {progressMessage && <p aria-live="polite" className="mt-1 text-xs text-slate-500">{progressMessage}</p>}
+            </>
+          )}
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 pb-8 sm:px-6 lg:px-8">
         <div className="mb-7 flex flex-wrap items-end justify-between gap-3">
           <div>
             <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#8b1038]">Choose your adventure</p>
@@ -110,19 +266,21 @@ export function KidsWorld({ isPremium }: { isPremium: boolean }) {
             <div className="mb-4 grid h-16 w-16 place-items-center rounded-2xl bg-amber-100 text-4xl">🔢</div>
             <h3 className="text-xl font-extrabold">Counting Safari</h3>
             <p className="mt-2 text-sm leading-6 text-slate-600">Count butterflies, elephants and stars in a fun mini-game.</p>
-            <span className="mt-4 inline-flex rounded-full bg-emerald-50 px-3 py-1 text-xs font-extrabold text-emerald-700">FREE • PLAY NOW</span>
+            <a href="#play" className="mt-4 inline-flex rounded-full bg-emerald-50 px-3 py-2 text-xs font-extrabold text-emerald-700">FREE • PLAY NOW →</a>
           </article>
           <article className="rounded-3xl border border-sky-100 bg-white p-5 shadow-sm">
             <div className="mb-4 grid h-16 w-16 place-items-center rounded-2xl bg-sky-100 text-4xl">🔤</div>
             <h3 className="text-xl font-extrabold">Alphabet Adventures</h3>
             <p className="mt-2 text-sm leading-6 text-slate-600">Meet letters, discover sounds and build first words.</p>
-            <span className="mt-4 inline-flex rounded-full bg-amber-50 px-3 py-1 text-xs font-extrabold text-amber-800">{isPremium ? "PREMIUM • INCLUDED" : "PREMIUM • LOCKED"}</span>{!isPremium && <a href="/account" className="mt-4 inline-flex rounded-full border border-amber-200 px-4 py-2 text-sm font-bold text-amber-800 hover:bg-amber-50">Unlock full library</a>}
+            <span className="mt-4 inline-flex rounded-full bg-amber-50 px-3 py-1 text-xs font-extrabold text-amber-800">{isPremium ? "PREMIUM MEMBER • COMING SOON" : "PREMIUM • LOCKED"}</span>
+            {!isPremium && <a href="/account" className="mt-3 inline-flex rounded-full border border-amber-200 px-4 py-2 text-sm font-bold text-amber-800 hover:bg-amber-50">View membership</a>}
           </article>
           <article className="rounded-3xl border border-rose-100 bg-white p-5 shadow-sm">
             <div className="mb-4 grid h-16 w-16 place-items-center rounded-2xl bg-rose-100 text-4xl">🎨</div>
             <h3 className="text-xl font-extrabold">Colour & Create</h3>
             <p className="mt-2 text-sm leading-6 text-slate-600">Bring friendly animals to life with bright colours.</p>
-            <span className="mt-4 inline-flex rounded-full bg-amber-50 px-3 py-1 text-xs font-extrabold text-amber-800">{isPremium ? "PREMIUM • INCLUDED" : "PREMIUM • LOCKED"}</span>{!isPremium && <a href="/account" className="mt-4 inline-flex rounded-full border border-amber-200 px-4 py-2 text-sm font-bold text-amber-800 hover:bg-amber-50">Unlock full library</a>}
+            <span className="mt-4 inline-flex rounded-full bg-amber-50 px-3 py-1 text-xs font-extrabold text-amber-800">{isPremium ? "PREMIUM MEMBER • COMING SOON" : "PREMIUM • LOCKED"}</span>
+            {!isPremium && <a href="/account" className="mt-3 inline-flex rounded-full border border-amber-200 px-4 py-2 text-sm font-bold text-amber-800 hover:bg-amber-50">View membership</a>}
           </article>
         </div>
       </section>
@@ -167,7 +325,7 @@ export function KidsWorld({ isPremium }: { isPremium: boolean }) {
                   {selected !== null && !isCorrect && <p className="font-bold text-rose-700">Good try! Have another go or ask for a hint. 💚</p>}
                 </div>
                 <div className="mt-2 flex flex-wrap justify-center gap-3">
-                  <button onClick={() => setShowHint((value) => !value)} className="rounded-full border border-slate-200 px-5 py-2.5 text-sm font-bold text-slate-600 hover:bg-slate-50"> {showHint ? "Hide hint" : "Need a hint?"} </button>
+                  <button onClick={() => setShowHint((value) => !value)} className="rounded-full border border-slate-200 px-5 py-2.5 text-sm font-bold text-slate-600 hover:bg-slate-50">{showHint ? "Hide hint" : "Need a hint?"}</button>
                   {completed.includes(challengeIndex) && <button onClick={nextChallenge} className="rounded-full bg-[#176b58] px-6 py-2.5 text-sm font-extrabold text-white hover:bg-[#105440]">Next challenge →</button>}
                 </div>
                 {showHint && <p className="mt-4 rounded-2xl bg-amber-50 p-4 text-center text-sm font-semibold text-amber-900">💡 {challenge.hint}</p>}
@@ -175,6 +333,7 @@ export function KidsWorld({ isPremium }: { isPremium: boolean }) {
             )}
           </div>
         </div>
+        {!isAuthenticated && <p className="mt-4 text-center text-sm text-slate-500">You can play for free without signing in. Sign in and add a child profile to save stars and progress between visits.</p>}
       </section>
     </main>
   );
