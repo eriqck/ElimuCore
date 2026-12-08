@@ -24,10 +24,28 @@ export function ResourceCard({ resource }: ResourceCardProps) {
     <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_8px_22px_rgba(23,42,69,0.07)] transition duration-300 hover:-translate-y-1 hover:border-[#bfd0ff] hover:shadow-[0_22px_46px_rgba(39,100,245,0.18)]">
       <div
         className="relative flex h-36 flex-col justify-between overflow-hidden px-5 py-4 sm:px-6"
-        style={{
-          background: `linear-gradient(135deg, ${accentColor} 0%, #172a45 100%)`
-        }}
+        style={
+          resource.coverImageUrl
+            ? undefined
+            : {
+                background: `linear-gradient(135deg, ${accentColor} 0%, #172a45 100%)`
+              }
+        }
       >
+        {resource.coverImageUrl ? (
+          <span
+            role="img"
+            aria-label={`Cover photo for ${resource.title}`}
+            className="absolute inset-0 bg-cover bg-center"
+            style={{
+              backgroundImage: `url("${resource.coverImageUrl}")`
+            }}
+          />
+        ) : null}
+        <span
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-t from-[#172a45]/90 via-[#172a45]/35 to-transparent"
+        />
         <span
           aria-hidden="true"
           className="absolute -right-10 -top-16 h-40 w-40 rounded-full border-[18px] border-white/10 transition duration-300 group-hover:scale-110"

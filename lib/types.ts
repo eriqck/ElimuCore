@@ -63,6 +63,7 @@ export type Resource = {
   year: number | null;
   term: string | null;
   featured: boolean;
+  coverImageUrl?: string | null;
   storagePath: string | null;
   sourceUrl: string | null;
 };

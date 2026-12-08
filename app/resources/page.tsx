@@ -1,15 +1,13 @@
-import Link from "next/link";
 import type { Metadata } from "next";
 import { MarketingEvent } from "@/components/marketing/marketing-event";
 import { ResourceCard } from "@/components/resources/resource-card";
 import { ResourceLibraryBrowser } from "@/components/resources/resource-library-browser";
-import { getCurrentMemberContext, hasPremiumAccess } from "@/lib/membership";
 import {
   getLibraryFilters,
   listResources,
   normalizeResourceBrowseSlug
 } from "@/lib/resources";
-import { getGradeLabel } from "@/lib/resource-filters";
+import { getGradeLabel, gradeOptions } from "@/lib/resource-filters";
 
 type ResourcesPageProps = {
   searchParams?: Promise<{
@@ -23,7 +21,8 @@ type ResourcesPageProps = {
 
 export const metadata: Metadata = {
   title: "Resources",
-  description: "Premium member library for Kurevise resources.",
+  description:
+    "Browse Kurevise learning resources and preview premium materials. Active membership is required for premium downloads.",
   robots: {
     index: false,
     follow: false
@@ -41,101 +40,18 @@ export default async function ResourcesPage({
   const grade = typeof params.grade === "string" ? params.grade.trim() : "grade-4";
   const subject = typeof params.subject === "string" ? params.subject.trim() : "";
   const gradeLabel = getGradeLabel(grade);
-  const query = [gradeLabel, subject, searchTerm].filter(Boolean).join(" ");
   const normalizedLevel = normalizeResourceBrowseSlug(level);
+  const selectedGradeLevel =
+    gradeOptions.find((option) => option.value === grade)?.levelSlug ?? "";
+  const resourceLevel = normalizedLevel || selectedGradeLevel;
+  const query = searchTerm;
 
-  const resourcesPromise = normalizedLevel || query || category
-    ? listResources(query, category, normalizedLevel ?? undefined)
+  const resourcesPromise =
+    resourceLevel || query || category || subject
+    ? listResources(query, category, resourceLevel || undefined, subject)
     : Promise.resolve([]);
 
-  const [resources, memberContext] = await Promise.all([
-    resourcesPromise,
-    getCurrentMemberContext()
-  ]);
-  const canOpenLibrary = hasPremiumAccess(memberContext);
-
-  if (!memberContext.user) {
-    return (
-      <main className="min-h-screen bg-white px-4 py-10 sm:px-6 lg:px-8">
-        <MarketingEvent
-          eventName="ViewContent"
-          dedupeKey="resources:login-gate"
-          payload={{
-            content_name: "Premium resource library",
-            content_category: "resources",
-            access: "login_required"
-          }}
-        />
-        <section className="mx-auto max-w-3xl rounded-xl border border-slate-200 bg-white p-8 shadow-sm sm:p-10">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#2764f5]">
-            Member library
-          </p>
-          <h1 className="font-display mt-4 text-3xl text-[#172a45] sm:text-4xl">
-            Login to open resources
-          </h1>
-          <p className="mt-4 text-sm leading-7 text-slate-600">
-            This library is for active premium members.
-          </p>
-          <div className="mt-7 flex flex-wrap gap-3">
-            <Link
-              href={`/login?next=${encodeURIComponent("/resources")}`}
-              className="brand-button-primary rounded-lg px-5 py-3 text-sm font-semibold text-white transition"
-            >
-              Login
-            </Link>
-            <Link
-              href="/signup"
-              className="brand-button-secondary rounded-lg px-5 py-3 text-sm font-semibold transition"
-            >
-              Create account
-            </Link>
-          </div>
-        </section>
-      </main>
-    );
-  }
-
-  if (!canOpenLibrary) {
-    return (
-      <main className="min-h-screen bg-white px-4 py-10 sm:px-6 lg:px-8">
-        <MarketingEvent
-          eventName="ViewContent"
-          dedupeKey="resources:membership-gate"
-          payload={{
-            content_name: "Premium resource library",
-            content_category: "resources",
-            access: "membership_required"
-          }}
-        />
-        <section className="mx-auto max-w-3xl rounded-xl border border-slate-200 bg-white p-8 shadow-sm sm:p-10">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#2764f5]">
-            Member library
-          </p>
-          <h1 className="font-display mt-4 text-3xl text-[#172a45] sm:text-4xl">
-            Premium access needed
-          </h1>
-          <p className="mt-4 text-sm leading-7 text-slate-600">
-            Activate your membership to open the resource library.
-          </p>
-          <div className="mt-7 flex flex-wrap gap-3">
-            <Link
-              href="/account"
-              className="brand-button-primary rounded-lg px-5 py-3 text-sm font-semibold text-white transition"
-            >
-              My account
-            </Link>
-            <Link
-              href="/"
-              className="brand-button-secondary rounded-lg px-5 py-3 text-sm font-semibold transition"
-            >
-              Back home
-            </Link>
-          </div>
-        </section>
-      </main>
-    );
-  }
-
+  const resources = await resourcesPromise;
   const libraryFilters = await getLibraryFilters();
 
   return (
@@ -146,7 +62,8 @@ export default async function ResourcesPage({
         payload={{
           content_name: gradeLabel || "Premium resource library",
           content_category: category || "resources",
-          level: normalizedLevel ?? grade,
+          access: "catalog_preview",
+          level: resourceLevel || grade,
           search_term: searchTerm || null
         }}
       />

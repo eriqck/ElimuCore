@@ -43,6 +43,7 @@ export function ResourceLibraryBrowser({
     categories.find((option) => option.slug === category)?.name || category;
   const hasActiveFilters = Boolean(searchTerm || subject || category);
   const resetParams = new URLSearchParams({ grade });
+  const libraryPath = minimal ? "/" : "/resources";
 
   if (effectiveLevel) {
     resetParams.set("level", effectiveLevel);
@@ -68,7 +69,7 @@ export function ResourceLibraryBrowser({
       nextParams.set("subject", nextSubject);
     }
 
-    return `/resources?${nextParams.toString()}`;
+    return `${libraryPath}?${nextParams.toString()}`;
   };
 
   const gradeField = (
@@ -149,7 +150,7 @@ export function ResourceLibraryBrowser({
             Learning resources
           </h2>
           <form
-            action="/resources"
+            action={libraryPath}
             method="get"
             className="mt-6 grid gap-3 rounded-2xl border border-[#d1ddff] bg-[#f0f4ff] p-4 sm:grid-cols-2 lg:grid-cols-[190px_220px_minmax(0,1fr)_auto]"
           >
@@ -186,7 +187,7 @@ export function ResourceLibraryBrowser({
             ))}
             {hasActiveFilters ? (
               <Link
-                href={`/resources?${resetParams.toString()}`}
+                href={`${libraryPath}?${resetParams.toString()}`}
                 className="rounded-full border border-slate-200 px-3 py-1.5 text-[10px] font-semibold text-slate-500 transition hover:border-[#b8ccff] hover:text-[#245ee5]"
               >
                 Clear filters

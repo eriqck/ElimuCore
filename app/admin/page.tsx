@@ -65,6 +65,12 @@ export default async function AdminPage() {
             Upload resource <span aria-hidden="true">→</span>
           </Link>
           <Link
+            href="/admin/resources"
+            className="inline-flex items-center gap-3 rounded-lg border border-slate-200 bg-white px-5 py-3 text-sm font-bold text-slate-700 transition hover:border-[#c6d6ff] hover:text-[#245ee5]"
+          >
+            Manage resources <span aria-hidden="true">→</span>
+          </Link>
+          <Link
             href="/admin/upload#drafts"
             className="inline-flex items-center gap-3 rounded-lg border border-slate-200 bg-white px-5 py-3 text-sm font-bold text-slate-700 transition hover:border-[#c6d6ff] hover:text-[#245ee5]"
           >

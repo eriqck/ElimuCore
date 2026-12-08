@@ -26,6 +26,7 @@ type AdminResourceDraftDatabase = {
           resource_year: number | null;
           term: string | null;
           featured: boolean;
+          cover_image_path: string | null;
           published: boolean;
           storage_path: string | null;
           source_url: string | null;
@@ -46,6 +47,7 @@ type AdminResourceDraftDatabase = {
           resource_year?: number | null;
           term?: string | null;
           featured?: boolean;
+          cover_image_path?: string | null;
           published?: boolean;
           storage_path?: string | null;
           source_url?: string | null;
@@ -66,6 +68,7 @@ type AdminResourceDraftDatabase = {
           resource_year?: number | null;
           term?: string | null;
           featured?: boolean;
+          cover_image_path?: string | null;
           published?: boolean;
           storage_path?: string | null;
           source_url?: string | null;

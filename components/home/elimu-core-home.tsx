@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { HeroGallery } from "@/components/home/hero-gallery";
+import { ResourceCard } from "@/components/resources/resource-card";
 import { ResourceLibraryBrowser } from "@/components/resources/resource-library-browser";
+import type { Resource } from "@/lib/types";
 
 const learningStages = [
   {
@@ -40,7 +42,21 @@ const learningStages = [
   }
 ] as const;
 
-export function ElimuCoreHome() {
+export function ElimuCoreHome({
+  resources,
+  grade,
+  subject,
+  searchTerm,
+  category,
+  level
+}: {
+  resources: Resource[];
+  grade: string;
+  subject: string;
+  searchTerm: string;
+  category: string;
+  level: string;
+}) {
   return (
     <main className="min-h-screen bg-white text-slate-900">
       <HeroGallery />
@@ -79,7 +95,23 @@ export function ElimuCoreHome() {
         </div>
       </section>
 
-      <ResourceLibraryBrowser minimal />
+      <ResourceLibraryBrowser
+        minimal
+        grade={grade}
+        subject={subject}
+        searchTerm={searchTerm}
+        category={category}
+        level={level}
+        resultCount={resources.length}
+      >
+        {resources.length > 0 ? (
+          <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+            {resources.map((resource) => (
+              <ResourceCard key={resource.slug} resource={resource} />
+            ))}
+          </div>
+        ) : null}
+      </ResourceLibraryBrowser>
     </main>
   );
 }

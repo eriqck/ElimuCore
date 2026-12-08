@@ -45,6 +45,7 @@ type ResourceRow = {
   resource_year: number | null;
   term: string | null;
   featured: boolean | null;
+  cover_image_path: string | null;
   storage_path: string | null;
   source_url: string | null;
 };
@@ -173,6 +174,17 @@ function getDisplayLevelTitle(levelSlug: string) {
   }
 
   return "Pre-Primary";
+}
+
+export function getResourceCoverImageUrl(path: string | null | undefined) {
+  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL?.replace(/\/+$/, "");
+
+  if (!path || !supabaseUrl) {
+    return null;
+  }
+
+  const encodedPath = path.split("/").map(encodeURIComponent).join("/");
+  return `${supabaseUrl}/storage/v1/object/public/resource-covers/${encodedPath}`;
 }
 
 function decorateResourceForLibrary(resource: Resource): Resource {
@@ -306,6 +318,7 @@ function normalizeResource(
     year: row.resource_year,
     term: row.term,
     featured: Boolean(row.featured),
+    coverImageUrl: getResourceCoverImageUrl(row.cover_image_path),
     storagePath: row.storage_path,
     sourceUrl: row.source_url
   });
@@ -328,7 +341,8 @@ function filterFallbackResources(
   resources: Resource[],
   query?: string,
   category?: string,
-  level?: string
+  level?: string,
+  subject?: string
 ) {
   const selectedCard = findBrowseCardConfig(level);
   const queryHints = getQueryHints(query);
@@ -359,8 +373,11 @@ function filterFallbackResources(
     const matchesQuery = searchTerm
       ? haystack.includes(searchTerm.toLowerCase())
       : true;
+    const matchesSubject = subject
+      ? resource.subject.toLowerCase() === subject.toLowerCase()
+      : true;
 
-    return matchesCategory && matchesLevel && matchesQuery;
+    return matchesCategory && matchesLevel && matchesQuery && matchesSubject;
   }).map((resource) => decorateResourceForLibrary(resource));
 }
 
@@ -434,10 +451,17 @@ const getSupabaseFilters = cache(async (): Promise<LibraryFilters> => {
 async function getSupabaseResources(
   query?: string,
   category?: string,
-  level?: string
+  level?: string,
+  subject?: string
 ) {
   if (!hasSupabaseEnv()) {
-    return filterFallbackResources(fallbackResources, query, category, level);
+    return filterFallbackResources(
+      fallbackResources,
+      query,
+      category,
+      level,
+      subject
+    );
   }
 
   try {
@@ -454,7 +478,7 @@ async function getSupabaseResources(
     let request = supabase
       .from("resources")
       .select(
-        "id, slug, title, summary, description, school_level_slug, category_slug, subject, access, format, resource_year, term, featured, storage_path, source_url"
+        "id, slug, title, summary, description, school_level_slug, category_slug, subject, access, format, resource_year, term, featured, cover_image_path, storage_path, source_url"
       )
       .eq("published", true)
       .order("featured", { ascending: false })
@@ -470,6 +494,10 @@ async function getSupabaseResources(
       request = request.eq("school_level_slug", effectiveLevels[0]);
     } else if (effectiveLevels && effectiveLevels.length > 1) {
       request = request.in("school_level_slug", effectiveLevels);
+    }
+
+    if (subject) {
+      request = request.eq("subject", subject);
     }
 
     if (queryHints.searchTerm) {
@@ -489,12 +517,24 @@ async function getSupabaseResources(
     const { data, error } = await request;
 
     if (error || !data) {
-      return filterFallbackResources(fallbackResources, query, category, level);
+      return filterFallbackResources(
+        fallbackResources,
+        query,
+        category,
+        level,
+        subject
+      );
     }
 
     return (data as ResourceRow[]).map((row) => normalizeResource(row, filters));
   } catch {
-    return filterFallbackResources(fallbackResources, query, category, level);
+    return filterFallbackResources(
+      fallbackResources,
+      query,
+      category,
+      level,
+      subject
+    );
   }
 }
 
@@ -570,8 +610,13 @@ export const getResourceLevelBrowseCards = cache(
 );
 
 export const listResources = cache(
-  async (query?: string, category?: string, level?: string) => {
-    return getSupabaseResources(query, category, level);
+  async (
+    query?: string,
+    category?: string,
+    level?: string,
+    subject?: string
+  ) => {
+    return getSupabaseResources(query, category, level, subject);
   }
 );
 
@@ -593,7 +638,7 @@ export const getResourceBySlug = cache(
       const { data: resourceRow, error: resourceError } = await supabase
         .from("resources")
         .select(
-          "id, slug, title, summary, description, school_level_slug, category_slug, subject, access, format, resource_year, term, featured, storage_path, source_url"
+          "id, slug, title, summary, description, school_level_slug, category_slug, subject, access, format, resource_year, term, featured, cover_image_path, storage_path, source_url"
         )
         .eq("slug", slug)
         .eq("published", true)

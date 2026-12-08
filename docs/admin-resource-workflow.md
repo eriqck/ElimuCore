@@ -39,5 +39,8 @@ their own role through the profile update policy. Assign or revoke admin roles
 only through a trusted operator process.
 
 Drafts use the existing `resources` table and remain unpublished until reviewed.
-The form saves descriptive metadata; it does not upload a file. File storage
-and publishing are not part of this workflow.
+Approve drafts from `/admin/upload`; manage published and unpublished materials
+from `/admin/resources`. Each material can be edited there, including its
+description, cover image, and PDF attachments. Apply
+`202612080001_resource_catalog_management.sql` before using cover uploads or
+the admin PDF manager.

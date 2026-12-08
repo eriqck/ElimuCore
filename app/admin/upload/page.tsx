@@ -258,6 +258,12 @@ export default async function AdminUploadPage({
                           Approve
                         </button>
                       </form>
+                      <Link
+                        href={`/admin/resources/${draft.id}`}
+                        className="rounded-lg border border-slate-200 px-3 py-2 text-xs font-bold text-slate-700 transition hover:border-[#c6d6ff] hover:text-[#245ee5]"
+                      >
+                        Edit
+                      </Link>
                     </div>
                   </li>
                 );

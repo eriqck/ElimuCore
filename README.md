@@ -40,11 +40,11 @@ copy .env.example .env.local
 - `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
 - `SUPABASE_SERVICE_ROLE_KEY`
 
-4. Run the SQL in Supabase:
+4. Apply the database migrations in Supabase:
 
 - Open the Supabase SQL editor
-- Paste [supabase/migrations/202604220001_initial_content_schema.sql](/C:/Users/Eric/Documents/CBE%20platform/supabase/migrations/202604220001_initial_content_schema.sql)
-- Execute it
+- Run the SQL files in [supabase/migrations](./supabase/migrations/) in filename order.
+- Include `202612080001_resource_catalog_management.sql` to enable resource covers and admin file management.
 
 5. Start the app:
 
@@ -71,9 +71,12 @@ The script upserts records into the `resources` table. Upload the actual files s
 - `NEXT_PUBLIC_SITE_URL`
 - `NEXT_PUBLIC_SUPABASE_URL`
 - `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
+- `SUPABASE_SERVICE_ROLE_KEY` for protected server-side admin workflows
 
-4. Do not add `SUPABASE_SERVICE_ROLE_KEY` to Vercel for the public site right now. Keep that key only for local/admin import scripts until we add protected server-side admin flows.
-5. Deploy. Next.js is zero-config on Vercel.
+Never expose `SUPABASE_SERVICE_ROLE_KEY` to client-side code or give it a
+`NEXT_PUBLIC_` prefix.
+
+4. Deploy. Next.js is zero-config on Vercel.
 
 ## About scraping kcseonline.co.ke
 

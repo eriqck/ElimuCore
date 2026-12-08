@@ -47,8 +47,12 @@ export default async function ResourceDetailPage({
     notFound();
   }
 
-  const canAccessDownloads = hasPremiumAccess(memberContext);
-  const loginHref = `/login?next=${encodeURIComponent(`/resources/${resource.slug}`)}`;
+  const canAccessDownloads =
+    resource.access !== "Premium" || hasPremiumAccess(memberContext);
+  const membershipRequired =
+    resource.access === "Premium" && !canAccessDownloads;
+  const loginHref = `/login?next=${encodeURIComponent("/account")}`;
+  const signupHref = `/signup?next=${encodeURIComponent("/account")}`;
 
   const formatFileKind = (file: ResourceFile) => {
     if (file.fileKind === "marking-scheme") {
@@ -88,6 +92,17 @@ export default async function ResourceDetailPage({
         }}
       />
       <div className="mx-auto max-w-4xl rounded-2xl border border-[#dce6f8] bg-white p-5 shadow-[0_18px_45px_rgba(23,42,69,0.07)] sm:p-8 lg:p-12">
+        {resource.coverImageUrl ? (
+          <div
+            role="img"
+            aria-label={`Cover photo for ${resource.title}`}
+            className="mb-7 h-56 rounded-2xl bg-cover bg-center sm:h-80"
+            style={{
+              backgroundImage: `url("${resource.coverImageUrl}")`
+            }}
+          />
+        ) : null}
+
         <div className="flex flex-wrap items-center justify-center gap-3 sm:justify-start">
           <span className="rounded-full bg-[#f0f5ff] px-3 py-1 text-xs font-bold uppercase tracking-[0.2em] text-[#245ee5]">
             {resource.level}
@@ -103,7 +118,7 @@ export default async function ResourceDetailPage({
         <h1 className="font-display mt-6 break-words text-center text-3xl font-semibold tracking-tight text-[#172a45] sm:text-left sm:text-5xl">
           {resource.title}
         </h1>
-        <p className="mt-5 text-center text-lg leading-8 text-slate-600 sm:text-left">
+        <p className="mt-5 whitespace-pre-line text-center text-lg leading-8 text-slate-600 sm:text-left">
           {resource.description}
         </p>
 
@@ -137,7 +152,9 @@ export default async function ResourceDetailPage({
                 Available downloads
               </h2>
               <p className="mt-2 text-sm leading-7 text-slate-600">
-                Files ready for active members.
+                {resource.access === "Premium"
+                  ? "Files ready for active members."
+                  : "Files available for download."}
               </p>
             </div>
             <p className="rounded-full bg-amber-100 px-3 py-1 text-xs font-bold uppercase tracking-[0.18em] text-amber-800">
@@ -180,50 +197,39 @@ export default async function ResourceDetailPage({
                 </article>
               ))}
             </div>
-          ) : resource.files.length > 0 && !memberContext.user ? (
+          ) : membershipRequired ? (
             <div className="mt-6 rounded-[1.5rem] border border-amber-200 bg-amber-50 p-5">
               <h3 className="text-lg font-bold tracking-tight text-slate-900">
-                Sign in to reach premium downloads
+                Join Kurevise membership to access this material
               </h3>
               <p className="mt-3 text-sm leading-7 text-slate-700">
-                This page is for active members.
+                You can view this resource preview, but an active membership is
+                required to download its materials.
               </p>
               <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-                <Link
-                  href={loginHref}
-                  className="brand-button-primary rounded-2xl px-5 py-3 text-center text-sm font-semibold text-white transition hover:-translate-y-0.5"
-                >
-                  Sign in to continue
-                </Link>
-                <Link
-                  href="/signup"
-                  className="brand-button-secondary rounded-2xl px-5 py-3 text-center text-sm font-semibold transition"
-                >
-                  Create account
-                </Link>
-              </div>
-            </div>
-          ) : resource.files.length > 0 ? (
-            <div className="mt-6 rounded-[1.5rem] border border-amber-200 bg-amber-50 p-5">
-              <h3 className="text-lg font-bold tracking-tight text-slate-900">
-                Membership activation required
-              </h3>
-              <p className="mt-3 text-sm leading-7 text-slate-700">
-                Activate your membership to download this resource.
-              </p>
-              <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-                <Link
-                  href="/account"
-                  className="brand-button-primary rounded-2xl px-5 py-3 text-center text-sm font-semibold text-white transition hover:-translate-y-0.5"
-                >
-                  Go to my account
-                </Link>
-                <Link
-                  href="/#membership"
-                  className="brand-button-secondary rounded-2xl px-5 py-3 text-center text-sm font-semibold transition"
-                >
-                  View membership plans
-                </Link>
+                {!memberContext.user ? (
+                  <>
+                    <Link
+                      href={signupHref}
+                      className="brand-button-primary rounded-2xl px-5 py-3 text-center text-sm font-semibold text-white transition hover:-translate-y-0.5"
+                    >
+                      Join membership
+                    </Link>
+                    <Link
+                      href={loginHref}
+                      className="brand-button-secondary rounded-2xl px-5 py-3 text-center text-sm font-semibold transition"
+                    >
+                      Sign in
+                    </Link>
+                  </>
+                ) : (
+                  <Link
+                    href="/account"
+                    className="brand-button-primary rounded-2xl px-5 py-3 text-center text-sm font-semibold text-white transition hover:-translate-y-0.5"
+                  >
+                    Choose a membership plan
+                  </Link>
+                )}
               </div>
             </div>
           ) : (

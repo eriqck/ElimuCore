@@ -1,6 +1,11 @@
 import type { Metadata } from "next";
 import { ElimuCoreHome } from "@/components/home/elimu-core-home";
 import {
+  listResources,
+  normalizeResourceBrowseSlug
+} from "@/lib/resources";
+import { getGradeLabel, gradeOptions } from "@/lib/resource-filters";
+import {
   homePageDescription,
   homePageTitle,
   primarySiteLinks,
@@ -38,7 +43,33 @@ export const metadata: Metadata = {
   }
 };
 
-export default function HomePage() {
+type HomePageProps = {
+  searchParams?: Promise<{
+    q?: string;
+    category?: string;
+    level?: string;
+    grade?: string;
+    subject?: string;
+  }>;
+};
+
+export default async function HomePage({ searchParams }: HomePageProps) {
+  const params = (await searchParams) ?? {};
+  const grade = typeof params.grade === "string" ? params.grade : "grade-4";
+  const subject = typeof params.subject === "string" ? params.subject.trim() : "";
+  const searchTerm = typeof params.q === "string" ? params.q.trim() : "";
+  const category =
+    typeof params.category === "string" ? params.category.trim() : "";
+  const level = typeof params.level === "string" ? params.level.trim() : "";
+  const normalizedLevel = normalizeResourceBrowseSlug(level);
+  const selectedGradeLevel =
+    gradeOptions.find((option) => option.value === grade)?.levelSlug ?? "";
+  const resourceLevel = normalizedLevel || selectedGradeLevel;
+  const resources =
+    resourceLevel || subject || searchTerm || category
+      ? await listResources(searchTerm, category, resourceLevel || undefined, subject)
+      : [];
+
   const structuredData = [
     {
       "@context": "https://schema.org",
@@ -89,7 +120,14 @@ export default function HomePage() {
           __html: JSON.stringify(structuredData)
         }}
       />
-      <ElimuCoreHome />
+      <ElimuCoreHome
+        resources={resources}
+        grade={grade}
+        subject={subject}
+        searchTerm={searchTerm}
+        category={category}
+        level={level}
+      />
     </>
   );
 }
