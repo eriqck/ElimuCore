@@ -131,7 +131,7 @@ export function KidsWorld({ isPremium, isAuthenticated }: { isPremium: boolean; 
               <span aria-hidden="true">❤️</span> KuReVise
             </a>
             <div className="rounded-full border border-amber-200 bg-white/85 px-4 py-2 text-sm font-bold text-amber-800">
-              ⭐ {stars} / {challenges.length} stars
+              ⭐ {stars} / 3 stars
             </div>
           </div>
 
