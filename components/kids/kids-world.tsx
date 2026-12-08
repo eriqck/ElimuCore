@@ -16,7 +16,7 @@ const challenges: Challenge[] = [
   { prompt: "How many bright yellow stars are there?", count: 5, emoji: "⭐", choices: [4, 5, 6], hint: "Let's count all the stars together." }
 ];
 
-export function KidsWorld() {
+export function KidsWorld({ isPremium }: { isPremium: boolean }) {
   const [challengeIndex, setChallengeIndex] = useState(0);
   const [selected, setSelected] = useState<number | null>(null);
   const [completed, setCompleted] = useState<number[]>([]);
@@ -116,13 +116,13 @@ export function KidsWorld() {
             <div className="mb-4 grid h-16 w-16 place-items-center rounded-2xl bg-sky-100 text-4xl">🔤</div>
             <h3 className="text-xl font-extrabold">Alphabet Adventures</h3>
             <p className="mt-2 text-sm leading-6 text-slate-600">Meet letters, discover sounds and build first words.</p>
-            <span className="mt-4 inline-flex rounded-full bg-amber-50 px-3 py-1 text-xs font-extrabold text-amber-800">PREMIUM • COMING SOON</span>
+            <span className="mt-4 inline-flex rounded-full bg-amber-50 px-3 py-1 text-xs font-extrabold text-amber-800">{isPremium ? "PREMIUM • INCLUDED" : "PREMIUM • LOCKED"}</span>{!isPremium && <a href="/account" className="mt-4 inline-flex rounded-full border border-amber-200 px-4 py-2 text-sm font-bold text-amber-800 hover:bg-amber-50">Unlock full library</a>}
           </article>
           <article className="rounded-3xl border border-rose-100 bg-white p-5 shadow-sm">
             <div className="mb-4 grid h-16 w-16 place-items-center rounded-2xl bg-rose-100 text-4xl">🎨</div>
             <h3 className="text-xl font-extrabold">Colour & Create</h3>
             <p className="mt-2 text-sm leading-6 text-slate-600">Bring friendly animals to life with bright colours.</p>
-            <span className="mt-4 inline-flex rounded-full bg-amber-50 px-3 py-1 text-xs font-extrabold text-amber-800">PREMIUM • COMING SOON</span>
+            <span className="mt-4 inline-flex rounded-full bg-amber-50 px-3 py-1 text-xs font-extrabold text-amber-800">{isPremium ? "PREMIUM • INCLUDED" : "PREMIUM • LOCKED"}</span>{!isPremium && <a href="/account" className="mt-4 inline-flex rounded-full border border-amber-200 px-4 py-2 text-sm font-bold text-amber-800 hover:bg-amber-50">Unlock full library</a>}
           </article>
         </div>
       </section>
