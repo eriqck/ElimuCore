@@ -29,7 +29,7 @@ export async function GET(request: Request) {
   }
 
   const apiKey = process.env.ELEVENLABS_API_KEY;
-  const voiceId = process.env.ELEVENLABS_VOICE_ID;
+  const voiceId = process.env.ELEVENLABS_VOICE_ID || "HcMTEGMYRNQb2ZzfMkEK";
   const modelId = process.env.ELEVENLABS_MODEL_ID || "eleven_v4";
 
   if (!apiKey || !voiceId) {
