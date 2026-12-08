@@ -1,14 +1,7 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
-
-type Challenge = {
-  prompt: string;
-  count: number;
-  emoji: string;
-  choices: number[];
-  hint: string;
-};
+import { useEffect, useState } from "react";
+import { SafariAdventure } from "@/components/kids/safari-adventure";
 
 type ChildProfile = {
   id: string;
@@ -17,17 +10,8 @@ type ChildProfile = {
   learning_stage: string | null;
 };
 
-const challenges: Challenge[] = [
-  { prompt: "How many butterflies can you see?", count: 3, emoji: "🦋", choices: [2, 3, 4], hint: "Touch each butterfly and count slowly." },
-  { prompt: "How many elephants are on the path?", count: 4, emoji: "🐘", choices: [3, 4, 5], hint: "Point to each elephant as you count." },
-  { prompt: "How many bright yellow stars are there?", count: 5, emoji: "⭐", choices: [4, 5, 6], hint: "Let's count all the stars together." }
-];
-
 export function KidsWorld({ isPremium, isAuthenticated }: { isPremium: boolean; isAuthenticated: boolean }) {
-  const [challengeIndex, setChallengeIndex] = useState(0);
-  const [selected, setSelected] = useState<number | null>(null);
   const [completed, setCompleted] = useState<number[]>([]);
-  const [showHint, setShowHint] = useState(false);
   const [profiles, setProfiles] = useState<ChildProfile[]>([]);
   const [selectedProfileId, setSelectedProfileId] = useState("");
   const [newName, setNewName] = useState("");
@@ -35,14 +19,7 @@ export function KidsWorld({ isPremium, isAuthenticated }: { isPremium: boolean; 
   const [profileMessage, setProfileMessage] = useState("");
   const [progressMessage, setProgressMessage] = useState("");
   const [profilesLoading, setProfilesLoading] = useState(isAuthenticated);
-  const challenge = challenges[challengeIndex];
-  const isCorrect = selected === challenge.count;
-  const finished = completed.length === challenges.length;
   const stars = completed.length;
-  const objects = useMemo(
-    () => Array.from({ length: challenge.count }, (_, index) => index),
-    [challenge.count]
-  );
 
   useEffect(() => {
     if (!isAuthenticated) {
@@ -85,7 +62,7 @@ export function KidsWorld({ isPremium, isAuthenticated }: { isPremium: boolean; 
         const saved = (body.progress ?? []).find((item: { game_slug: string }) => item.game_slug === "counting-safari");
         const indexes = saved?.progress?.challengeIndexes;
         if (!cancelled && Array.isArray(indexes)) {
-          setCompleted(indexes.filter((value: unknown) => Number.isInteger(value) && Number(value) >= 0 && Number(value) < challenges.length));
+          setCompleted(indexes.filter((value: unknown) => Number.isInteger(value) && Number(value) >= 0 && Number(value) < 3));
         }
       })
       .catch((error: Error) => {
@@ -142,37 +119,6 @@ export function KidsWorld({ isPremium, isAuthenticated }: { isPremium: boolean; 
     }
   }
 
-  function chooseAnswer(answer: number) {
-    if (completed.includes(challengeIndex)) return;
-    setSelected(answer);
-    if (answer === challenge.count) {
-      const nextCompleted = [...completed, challengeIndex];
-      setCompleted(nextCompleted);
-      void saveProgress(nextCompleted);
-    }
-  }
-
-  function nextChallenge() {
-    setSelected(null);
-    setShowHint(false);
-    setChallengeIndex((current) => (current + 1) % challenges.length);
-  }
-
-  function restart() {
-    setChallengeIndex(0);
-    setSelected(null);
-    setCompleted([]);
-    setShowHint(false);
-    if (isAuthenticated && selectedProfileId) {
-      void saveProgress([]);
-    }
-  }
-
-  useEffect(() => {
-    setChallengeIndex(0);
-    setSelected(null);
-    setShowHint(false);
-  }, [selectedProfileId]);
 
   return (
     <main className="min-h-screen bg-[#fffaf0] text-[#26334a]">
@@ -185,7 +131,7 @@ export function KidsWorld({ isPremium, isAuthenticated }: { isPremium: boolean; 
               <span aria-hidden="true">❤️</span> KuReVise
             </a>
             <div className="rounded-full border border-amber-200 bg-white/85 px-4 py-2 text-sm font-bold text-amber-800">
-              ⭐ {stars} / {challenges.length} stars
+              ⭐ {stars} / 3 stars
             </div>
           </div>
 
@@ -286,53 +232,13 @@ export function KidsWorld({ isPremium, isAuthenticated }: { isPremium: boolean; 
       </section>
 
       <section id="play" className="mx-auto max-w-4xl scroll-mt-8 px-4 pb-16 sm:px-6 lg:px-8">
-        <div className="overflow-hidden rounded-[2rem] border border-emerald-100 bg-white shadow-xl shadow-emerald-900/5">
-          <div className="bg-gradient-to-r from-[#176b58] to-[#239779] px-6 py-6 text-white sm:px-8">
-            <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-emerald-100">Free mini-game</p>
-            <h2 className="mt-1 text-2xl font-black sm:text-3xl">Counting Safari 🦋</h2>
-            <p className="mt-2 text-sm text-emerald-50">Help our animal friends by counting the pictures.</p>
-          </div>
-          <div className="p-6 sm:p-8">
-            {finished ? (
-              <div className="py-8 text-center">
-                <div className="text-6xl">🏆</div>
-                <h3 className="mt-4 text-3xl font-black text-[#176b58]">Safari superstar!</h3>
-                <p className="mt-2 text-slate-600">You completed every challenge and earned {stars} stars. Amazing work!</p>
-                <button onClick={restart} className="mt-6 rounded-full bg-[#8b1038] px-6 py-3 font-extrabold text-white">Play again</button>
-              </div>
-            ) : (
-              <>
-                <div className="mb-5 flex items-center justify-between gap-3">
-                  <span className="text-sm font-bold text-slate-500">Challenge {challengeIndex + 1} of {challenges.length}</span>
-                  <div className="h-2 w-32 overflow-hidden rounded-full bg-slate-100">
-                    <div className="h-full rounded-full bg-emerald-500 transition-all" style={{ width: `${(completed.length / challenges.length) * 100}%` }} />
-                  </div>
-                </div>
-                <h3 className="text-center text-xl font-extrabold sm:text-2xl">{challenge.prompt}</h3>
-                <div className="my-8 flex min-h-36 flex-wrap items-center justify-center gap-4 rounded-3xl bg-[#f0faf5] p-6">
-                  {objects.map((item) => <span key={item} className="animate-bounce text-5xl sm:text-6xl" style={{ animationDelay: `${item * 100}ms` }} role="img" aria-label={challenge.emoji}>{challenge.emoji}</span>)}
-                </div>
-                <p className="mb-4 text-center text-sm font-semibold text-slate-500">Tap the correct number:</p>
-                <div className="flex justify-center gap-3">
-                  {challenge.choices.map((choice) => (
-                    <button key={choice} onClick={() => chooseAnswer(choice)} disabled={completed.includes(challengeIndex)} aria-pressed={selected === choice} className={`grid h-14 w-14 place-items-center rounded-2xl border-2 text-xl font-black transition sm:h-16 sm:w-16 ${selected === choice ? (isCorrect ? "border-emerald-500 bg-emerald-100 text-emerald-800" : "border-rose-300 bg-rose-50 text-rose-700") : "border-slate-200 bg-white text-slate-700 hover:border-emerald-400 hover:bg-emerald-50"} disabled:cursor-default`}>
-                      {choice}
-                    </button>
-                  ))}
-                </div>
-                <div aria-live="polite" className="mt-5 min-h-12 text-center">
-                  {selected !== null && isCorrect && <p className="font-extrabold text-emerald-700">Brilliant! That's correct. You earned a star! ⭐</p>}
-                  {selected !== null && !isCorrect && <p className="font-bold text-rose-700">Good try! Have another go or ask for a hint. 💚</p>}
-                </div>
-                <div className="mt-2 flex flex-wrap justify-center gap-3">
-                  <button onClick={() => setShowHint((value) => !value)} className="rounded-full border border-slate-200 px-5 py-2.5 text-sm font-bold text-slate-600 hover:bg-slate-50">{showHint ? "Hide hint" : "Need a hint?"}</button>
-                  {completed.includes(challengeIndex) && <button onClick={nextChallenge} className="rounded-full bg-[#176b58] px-6 py-2.5 text-sm font-extrabold text-white hover:bg-[#105440]">Next challenge →</button>}
-                </div>
-                {showHint && <p className="mt-4 rounded-2xl bg-amber-50 p-4 text-center text-sm font-semibold text-amber-900">💡 {challenge.hint}</p>}
-              </>
-            )}
-          </div>
-        </div>
+        <SafariAdventure
+          completedIndexes={completed}
+          onChallengeComplete={(nextCompleted) => {
+            setCompleted(nextCompleted);
+            void saveProgress(nextCompleted);
+          }}
+        />
         {!isAuthenticated && <p className="mt-4 text-center text-sm text-slate-500">You can play for free without signing in. Sign in and add a child profile to save stars and progress between visits.</p>}
       </section>
     </main>
