@@ -8,6 +8,7 @@ const navItems = [
   { label: "CBE Learning", href: "/" },
   { label: "Pre-School Classes", href: "/classes" },
   { label: "For Teachers", href: "/teachers" },
+  { label: "Schemes & Lesson Plans", href: "/scheme-bot" },
   { label: "Plans & Pricing", href: "/pricing" },
   { label: "Resource Studio", href: "/resources" }
 ] as const;

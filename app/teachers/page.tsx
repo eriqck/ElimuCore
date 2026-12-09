@@ -71,6 +71,27 @@ export default async function TeachersPage() {
           </div>
         </section>
 
+        <section className="mt-5 rounded-xl border border-[#dce8f8] bg-[#f4f8ff] p-6 sm:flex sm:items-center sm:justify-between sm:gap-8 sm:px-8">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#2764f5]">
+              Teacher document studio
+            </p>
+            <h2 className="font-display mt-2 text-2xl font-semibold text-[#172a45]">
+              Schemes of Work &amp; Lesson Plans
+            </h2>
+            <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600">
+              Create a scheme of work and continue with matching lesson plans
+              for your class and subject.
+            </p>
+          </div>
+          <Link
+            href="/scheme-bot"
+            className="mt-5 inline-flex shrink-0 items-center gap-3 rounded-lg bg-[#2764f5] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#1d53d5] sm:mt-0"
+          >
+            Open document studio <span aria-hidden="true">→</span>
+          </Link>
+        </section>
+
         <section className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
           {resourceTypes.map((resource, index) => (
             <Link
