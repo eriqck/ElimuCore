@@ -14,7 +14,7 @@ export type SchemePaymentTransactionStatus =
 export type SchemePaymentTransaction = {
   id: string;
   scheme_request_id: string;
-  user_id: string;
+  user_id: string | null;
   reference: string;
   status: SchemePaymentTransactionStatus;
   amount_kes: number;
@@ -22,8 +22,11 @@ export type SchemePaymentTransaction = {
   customer_email: string;
 };
 
-export function createSchemePaymentReference(requestId: string, userId: string) {
-  return createPaymentReference(`scheme-${requestId.slice(0, 8)}`, userId);
+export function createSchemePaymentReference(
+  requestId: string,
+  userId: string | null
+) {
+  return createPaymentReference(`scheme-${requestId.slice(0, 8)}`, userId ?? "guest");
 }
 
 function getSchemePaymentsTable() {
@@ -55,12 +58,15 @@ export async function settleVerifiedSchemePayment(args: {
   const { payment, verification } = args;
   const normalizedStatus = normalizePaymentStatus(verification.status);
 
-  if (
-    !verification.metadata ||
-    verification.metadata.purchase_type !== "scheme" ||
-    verification.metadata.scheme_request_id !== payment.scheme_request_id ||
-    verification.metadata.user_id !== payment.user_id
-  ) {
+  const metadata = verification.metadata;
+  const metadataMatchesPayment =
+    metadata?.purchase_type === "scheme" &&
+    metadata.scheme_request_id === payment.scheme_request_id &&
+    (payment.user_id
+      ? "user_id" in metadata && metadata.user_id === payment.user_id
+      : "guest_purchase" in metadata && metadata.guest_purchase === true);
+
+  if (!metadataMatchesPayment) {
     await paymentsTable
       .update({
         status: "failed",
@@ -114,11 +120,15 @@ export async function settleVerifiedSchemePayment(args: {
 
   const supabase = createAdminClient();
   const schemeRequestsTable = (supabase as any).from("scheme_requests");
-  await schemeRequestsTable
+  const { error: paidAtError } = await schemeRequestsTable
     .update({
       paid_at: verification.paidAt || new Date().toISOString()
     })
     .eq("id", payment.scheme_request_id);
+
+  if (paidAtError) {
+    throw new Error("Payment was confirmed, but we could not unlock your document.");
+  }
 
   const schemeRequest = await generateSchemeRequestOutput(payment.scheme_request_id);
   const documentLabel = getTeacherDocumentKindLabel(schemeRequest.outputKind);

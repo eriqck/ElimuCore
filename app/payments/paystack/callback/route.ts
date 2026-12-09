@@ -13,6 +13,7 @@ import {
   getSchemePaymentTransaction,
   settleVerifiedSchemePayment
 } from "@/lib/scheme-payments";
+import { getSchemeRequestById } from "@/lib/scheme-bot";
 import { verifyPaystackTransaction } from "@/lib/paystack";
 import { createClient } from "@/lib/supabase/server";
 
@@ -61,10 +62,20 @@ async function redirectAfterSuccess(
 
 async function redirectToSchemeRequest(
   request: NextRequest,
-  userId: string,
+  userId: string | null,
   requestId: string,
   message: string
 ) {
+  if (!userId) {
+    return NextResponse.redirect(
+      new URL(
+        `/scheme-bot/${requestId}?notice=${encodeNotice(message)}`,
+        request.url
+      ),
+      { status: 303 }
+    );
+  }
+
   const supabase = await createClient();
   const {
     data: { user }
@@ -206,6 +217,21 @@ export async function GET(request: NextRequest) {
       error instanceof Error && error.message.trim()
         ? error.message
         : "We could not verify that scheme payment right now.";
+
+    if (!schemePayment.user_id) {
+      const schemeRequest = await getSchemeRequestById(
+        schemePayment.scheme_request_id
+      );
+
+      if (schemeRequest?.paidAt) {
+        return redirectToSchemeRequest(
+          request,
+          null,
+          schemeRequest.id,
+          message
+        );
+      }
+    }
 
     return NextResponse.redirect(
       new URL(`/scheme-bot?notice=${encodeNotice(message)}`, request.url),

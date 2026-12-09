@@ -3,7 +3,10 @@ import { encodeNotice } from "@/lib/auth";
 import { getCurrentMemberContext } from "@/lib/membership";
 import {
   createSchemeRequest,
+  createGuestSchemeAccessToken,
   generateSchemeRequestOutput,
+  guestSchemeAccessCookieName,
+  hashGuestSchemeAccessToken,
   hasUnlimitedSchemeAccess,
   type SchemeRequestCreateInput
 } from "@/lib/scheme-bot";
@@ -28,6 +31,7 @@ function parsePositiveInteger(value: FormDataEntryValue | null, fallback: number
 }
 
 function parseFormData(formData: FormData): SchemeRequestCreateInput {
+  const outputKind = String(formData.get("output_kind") ?? "scheme").trim();
   const stage = String(formData.get("stage") ?? "").trim() as SchemeStage;
   const classLabel = String(formData.get("class_label") ?? "").trim();
   const subject = String(formData.get("subject") ?? "").trim();
@@ -43,6 +47,10 @@ function parseFormData(formData: FormData): SchemeRequestCreateInput {
 
   if (!["pre-primary", "junior-school", "senior-school"].includes(stage)) {
     throw new Error("Choose a valid level.");
+  }
+
+  if (outputKind !== "scheme" && outputKind !== "lesson-plan") {
+    throw new Error("Choose a valid document.");
   }
 
   if (!classLabel) {
@@ -62,7 +70,7 @@ function parseFormData(formData: FormData): SchemeRequestCreateInput {
   }
 
   return {
-    outputKind: "scheme",
+    outputKind,
     stage,
     classLabel,
     subject,
@@ -81,18 +89,23 @@ function parseFormData(formData: FormData): SchemeRequestCreateInput {
 export async function POST(request: NextRequest) {
   const formData = await request.formData();
   const memberContext = await getCurrentMemberContext();
-
-  if (!memberContext.user) {
-    return NextResponse.redirect(
-      new URL(`/login?next=${encodeURIComponent("/scheme-bot")}`, request.url),
-      { status: 303 }
-    );
-  }
+  const hasUnlimitedAccess = Boolean(
+    memberContext.user && hasUnlimitedSchemeAccess(memberContext)
+  );
+  const customerEmail =
+    memberContext.user?.email?.trim() ||
+    String(formData.get("customer_email") ?? "").trim();
 
   let input: SchemeRequestCreateInput;
 
   try {
     input = parseFormData(formData);
+    if (
+      !hasUnlimitedAccess &&
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(customerEmail)
+    ) {
+      throw new Error("Enter a valid email address to continue to Paystack.");
+    }
   } catch (error) {
     const message =
       error instanceof Error && error.message.trim()
@@ -105,11 +118,15 @@ export async function POST(request: NextRequest) {
   }
 
   try {
-    const accessMode = hasUnlimitedSchemeAccess(memberContext)
-      ? "premium"
-      : "single_purchase";
+    const accessMode = hasUnlimitedAccess ? "premium" : "single_purchase";
+    const guestAccessToken = memberContext.user
+      ? null
+      : createGuestSchemeAccessToken();
     const schemeRequest = await createSchemeRequest({
-      userId: memberContext.user.id,
+      userId: memberContext.user?.id ?? null,
+      guestAccessTokenHash: guestAccessToken
+        ? hashGuestSchemeAccessToken(guestAccessToken)
+        : undefined,
       accessMode,
       input
     });
@@ -141,29 +158,19 @@ export async function POST(request: NextRequest) {
       }
     }
 
-    if (!memberContext.user.email) {
-      return NextResponse.redirect(
-        getSchemeBotUrl(
-          request,
-          "Add an email to your account before paying for a single scheme."
-        ),
-        { status: 303 }
-      );
-    }
-
     const adminSupabase = createAdminClient();
     const reference = createSchemePaymentReference(
       schemeRequest.id,
-      memberContext.user.id
+      memberContext.user?.id ?? null
     );
     const paymentsTable = (adminSupabase as any).from("scheme_payment_transactions");
     const { error: createPaymentError } = await paymentsTable.insert({
       scheme_request_id: schemeRequest.id,
-      user_id: memberContext.user.id,
+      user_id: memberContext.user?.id ?? null,
       reference,
       amount_kes: SINGLE_SCHEME_PRICE_KES,
       currency: "KES",
-      customer_email: memberContext.user.email
+      customer_email: customerEmail
     });
 
     if (createPaymentError) {
@@ -178,14 +185,16 @@ export async function POST(request: NextRequest) {
 
     try {
       const checkout = await initializePaystackTransaction({
-        email: memberContext.user.email,
+        email: customerEmail,
         amountKes: SINGLE_SCHEME_PRICE_KES,
         reference,
         metadata: {
           purchase_type: "scheme",
-          output_kind: "scheme",
+          output_kind: schemeRequest.outputKind,
           scheme_request_id: schemeRequest.id,
-          user_id: memberContext.user.id
+          ...(memberContext.user
+            ? { user_id: memberContext.user.id }
+            : { guest_purchase: true as const })
         }
       });
 
@@ -207,7 +216,25 @@ export async function POST(request: NextRequest) {
         );
       }
 
-      return NextResponse.redirect(checkout.authorizationUrl, { status: 303 });
+      const response = NextResponse.redirect(checkout.authorizationUrl, {
+        status: 303
+      });
+
+      if (guestAccessToken) {
+        response.cookies.set(
+          guestSchemeAccessCookieName(schemeRequest.id),
+          guestAccessToken,
+          {
+            httpOnly: true,
+            secure: process.env.NODE_ENV === "production",
+            sameSite: "lax",
+            path: "/",
+            maxAge: 60 * 60 * 24 * 30
+          }
+        );
+      }
+
+      return response;
     } catch (error) {
       await paymentsTable.update({ status: "failed" }).eq("reference", reference);
 

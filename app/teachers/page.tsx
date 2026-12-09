@@ -96,7 +96,12 @@ export default async function TeachersPage() {
           {resourceTypes.map((resource, index) => (
             <Link
               key={resource.category}
-              href={`/resources?category=${resource.category}`}
+              href={
+                resource.category === "lesson-plans" ||
+                resource.category === "schemes-of-work"
+                  ? "/scheme-bot"
+                  : `/resources?category=${resource.category}`
+              }
               className="rounded-xl border border-slate-200 border-t-[4px] bg-white p-4 transition hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(23,42,69,0.08)]"
               style={{ borderTopColor: resource.color }}
             >

@@ -16,9 +16,17 @@ type PaystackSchemeMetadata = {
   output_kind?: TeacherDocumentKind;
 };
 
+type PaystackGuestSchemeMetadata = {
+  purchase_type: "scheme";
+  scheme_request_id: string;
+  guest_purchase: true;
+  output_kind?: TeacherDocumentKind;
+};
+
 export type PaystackInitializeMetadata =
   | PaystackMembershipMetadata
-  | PaystackSchemeMetadata;
+  | PaystackSchemeMetadata
+  | PaystackGuestSchemeMetadata;
 
 type PaystackCustomer = {
   email?: string | null;
@@ -135,26 +143,37 @@ function parseMetadata(value: unknown): PaystackInitializeMetadata | null {
     parsed &&
     typeof parsed === "object" &&
     "purchase_type" in parsed &&
-    "user_id" in parsed &&
-    typeof parsed.user_id === "string" &&
     parsed.purchase_type === "scheme" &&
     "scheme_request_id" in parsed &&
     typeof parsed.scheme_request_id === "string"
   ) {
-    return {
-      purchase_type: "scheme",
-      scheme_request_id: parsed.scheme_request_id,
-      user_id: parsed.user_id,
-      output_kind:
-        "output_kind" in parsed &&
-        (parsed.output_kind === "scheme" ||
-          parsed.output_kind === "lesson-plan" ||
-          parsed.output_kind === "assessment" ||
-          parsed.output_kind === "marking-scheme" ||
-          parsed.output_kind === "lesson-notes")
-          ? parsed.output_kind
-          : undefined
-    };
+    const outputKind =
+      "output_kind" in parsed &&
+      (parsed.output_kind === "scheme" ||
+        parsed.output_kind === "lesson-plan" ||
+        parsed.output_kind === "assessment" ||
+        parsed.output_kind === "marking-scheme" ||
+        parsed.output_kind === "lesson-notes")
+        ? parsed.output_kind
+        : undefined;
+
+    if ("user_id" in parsed && typeof parsed.user_id === "string") {
+      return {
+        purchase_type: "scheme",
+        scheme_request_id: parsed.scheme_request_id,
+        user_id: parsed.user_id,
+        output_kind: outputKind
+      };
+    }
+
+    if (parsed.guest_purchase === true) {
+      return {
+        purchase_type: "scheme",
+        scheme_request_id: parsed.scheme_request_id,
+        guest_purchase: true,
+        output_kind: outputKind
+      };
+    }
   }
 
   if (

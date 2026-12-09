@@ -1,4 +1,5 @@
 import "server-only";
+import { createHash, randomBytes, timingSafeEqual } from "node:crypto";
 import {
   buildAssessmentDocxBuffer,
   buildLessonNotesDocxBuffer,
@@ -42,7 +43,8 @@ type TeacherDocumentContent =
 
 type SchemeRequestRow = {
   id: string;
-  user_id: string;
+  user_id: string | null;
+  guest_access_token_hash: string | null;
   status: SchemeRequestStatus;
   access_mode: SchemeAccessMode;
   output_kind: TeacherDocumentKind | null;
@@ -71,7 +73,7 @@ type SchemeRequestRow = {
 };
 
 const schemeRequestSelect =
-  "id, user_id, status, access_mode, output_kind, source_request_id, stage, class_label, subject, term, year, school_name, teacher_name, textbook, notes, weeks_in_term, lessons_per_week, language, generated_title, generated_overview, generated_json, storage_bucket, storage_path, error_message, paid_at, completed_at, created_at";
+  "id, user_id, guest_access_token_hash, status, access_mode, output_kind, source_request_id, stage, class_label, subject, term, year, school_name, teacher_name, textbook, notes, weeks_in_term, lessons_per_week, language, generated_title, generated_overview, generated_json, storage_bucket, storage_path, error_message, paid_at, completed_at, created_at";
 
 export type SchemeRequestCreateInput = {
   outputKind?: TeacherDocumentKind;
@@ -96,6 +98,18 @@ function safeSlug(value: string) {
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "")
     .slice(0, 120);
+}
+
+export function createGuestSchemeAccessToken() {
+  return randomBytes(32).toString("base64url");
+}
+
+export function hashGuestSchemeAccessToken(token: string) {
+  return createHash("sha256").update(token).digest("hex");
+}
+
+export function guestSchemeAccessCookieName(requestId: string) {
+  return `scheme-guest-${requestId}`;
 }
 
 function normalizeTeacherDocumentKind(
@@ -265,7 +279,7 @@ function getStorageFileName(content: TeacherDocumentContent) {
 function getStoragePath(request: SchemeRequest, title: string) {
   return [
     "scheme-bot",
-    request.userId,
+    request.userId ?? "guest",
     request.outputKind,
     request.id,
     `${safeSlug(title)}.docx`
@@ -424,16 +438,52 @@ export async function getSchemeRequestForUser(requestId: string, userId: string)
   return normalizeSchemeRequest(data as SchemeRequestRow);
 }
 
+export async function getSchemeRequestForGuest(requestId: string, token: string) {
+  if (!token) {
+    return null;
+  }
+
+  const row = await fetchSchemeRequestRow(requestId);
+
+  if (
+    !row ||
+    row.user_id !== null ||
+    row.access_mode !== "single_purchase" ||
+    !row.paid_at ||
+    !row.guest_access_token_hash ||
+    !/^[a-f\d]{64}$/i.test(row.guest_access_token_hash)
+  ) {
+    return null;
+  }
+
+  const expectedHash = Buffer.from(row.guest_access_token_hash, "hex");
+  const providedHash = Buffer.from(hashGuestSchemeAccessToken(token), "hex");
+
+  if (!timingSafeEqual(expectedHash, providedHash)) {
+    return null;
+  }
+
+  return normalizeSchemeRequest(row);
+}
+
 export async function getSchemeRequestById(requestId: string) {
   const row = await fetchSchemeRequestRow(requestId);
   return row ? normalizeSchemeRequest(row) : null;
 }
 
 export async function createSchemeRequest(args: {
-  userId: string;
+  userId: string | null;
+  guestAccessTokenHash?: string;
   accessMode: SchemeAccessMode;
   input: SchemeRequestCreateInput;
 }) {
+  if (
+    (!args.userId && (!args.guestAccessTokenHash || args.accessMode !== "single_purchase")) ||
+    (args.userId && args.guestAccessTokenHash)
+  ) {
+    throw new Error("Could not verify access for that teacher document.");
+  }
+
   const supabase = createAdminClient();
   const schemeRequestsTable = (supabase as any).from("scheme_requests");
   const initialStatus: SchemeRequestStatus =
@@ -443,6 +493,7 @@ export async function createSchemeRequest(args: {
   const { data, error } = await schemeRequestsTable
     .insert({
       user_id: args.userId,
+      guest_access_token_hash: args.guestAccessTokenHash ?? null,
       status: initialStatus,
       access_mode: args.accessMode,
       output_kind: outputKind,

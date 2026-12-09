@@ -387,7 +387,7 @@ export type LessonNotesDocumentContent = {
 
 export type SchemeRequest = {
   id: string;
-  userId: string;
+  userId: string | null;
   status: SchemeRequestStatus;
   accessMode: SchemeAccessMode;
   outputKind: TeacherDocumentKind;

@@ -12,6 +12,9 @@ type SchemeGeneratorFormProps = {
   teacherName: string;
   defaultSchoolName?: string;
   hasUnlimitedAccess: boolean;
+  collectEmail: boolean;
+  customerEmail: string;
+  isGuest: boolean;
 };
 
 const stageOptions: Array<{
@@ -61,11 +64,17 @@ function inferLanguage(subject: string): SchemeLanguage {
 export function SchemeGeneratorForm({
   teacherName,
   defaultSchoolName = "",
-  hasUnlimitedAccess
+  hasUnlimitedAccess,
+  collectEmail,
+  customerEmail,
+  isGuest
 }: SchemeGeneratorFormProps) {
   const [stage, setStage] = useState<SchemeStage>("junior-school");
   const [classLabel, setClassLabel] = useState("Grade 7");
   const [subject, setSubject] = useState("Mathematics");
+  const [outputKind, setOutputKind] = useState<"scheme" | "lesson-plan">(
+    "scheme"
+  );
   const [language, setLanguage] = useState<SchemeLanguage>("en");
   const [textbook, setTextbook] = useState("");
 
@@ -84,11 +93,11 @@ export function SchemeGeneratorForm({
         if (!hasUnlimitedAccess) {
           trackMarketingEvent({
             eventName: "InitiateCheckout",
-            dedupeKey: `scheme-checkout:${stage}:${classLabel}:${subject}`,
+            dedupeKey: `scheme-checkout:${outputKind}:${stage}:${classLabel}:${subject}`,
             payload: {
               value: 20,
               currency: "KES",
-              content_name: `${classLabel} ${subject}`,
+              content_name: `${outputKind}:${classLabel} ${subject}`,
               content_category: "teacher_documents",
               checkout_type: "single_document",
               level: stage
@@ -100,9 +109,11 @@ export function SchemeGeneratorForm({
     >
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <span className="scheme-bot-chip">New document</span>
+          <span className="scheme-bot-chip">
+            {isGuest ? "Build as a guest" : "New document"}
+          </span>
           <h2 className="mt-4 text-3xl font-black tracking-tight text-slate-950">
-            Scheme of Work
+            {outputKind === "scheme" ? "Scheme of Work" : "Lesson Plan"}
           </h2>
         </div>
         <div className="scheme-bot-access-pill">
@@ -110,7 +121,25 @@ export function SchemeGeneratorForm({
         </div>
       </div>
 
-      <div className="mt-2 grid gap-3 lg:grid-cols-3">
+      <div className="mt-2 max-w-md">
+        <label htmlFor="output_kind" className="scheme-bot-field-label">
+          Document
+        </label>
+        <select
+          id="output_kind"
+          name="output_kind"
+          value={outputKind}
+          onChange={(event) =>
+            setOutputKind(event.target.value as "scheme" | "lesson-plan")
+          }
+          className="scheme-bot-input"
+        >
+          <option value="scheme">Scheme of Work</option>
+          <option value="lesson-plan">Lesson Plan</option>
+        </select>
+      </div>
+
+      <div className="grid gap-3 lg:grid-cols-3">
         {stageOptions.map((option) => {
           const active = stage === option.value;
 
@@ -255,6 +284,29 @@ export function SchemeGeneratorForm({
         </div>
       </div>
 
+      {collectEmail ? (
+        <div>
+          <label htmlFor="customer_email" className="scheme-bot-field-label">
+            Email for your payment
+          </label>
+          <input
+            id="customer_email"
+            name="customer_email"
+            type="email"
+            autoComplete="email"
+            defaultValue={customerEmail}
+            className="scheme-bot-input"
+            placeholder="you@example.com"
+            required
+          />
+          <p className="mt-2 text-xs leading-5 text-slate-500">
+            {isGuest
+              ? "No login or account is needed. Pay KSh 20 once and return here to download your document."
+              : "Enter an email for your Paystack payment."}
+          </p>
+        </div>
+      ) : null}
+
       <div className="grid gap-4 md:grid-cols-2">
         <div>
           <label htmlFor="teacher_name" className="scheme-bot-field-label">
@@ -349,7 +401,9 @@ export function SchemeGeneratorForm({
             : "KSh 20 one-time access"}
         </div>
         <button type="submit" className="scheme-bot-button-primary">
-          {hasUnlimitedAccess ? "Build scheme of work" : "Continue to checkout"}
+          {hasUnlimitedAccess
+            ? `Build ${outputKind === "scheme" ? "scheme of work" : "lesson plan"}`
+            : "Pay KSh 20 and generate"}
         </button>
       </div>
     </form>

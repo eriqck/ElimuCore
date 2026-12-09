@@ -4,7 +4,9 @@ import { getCurrentMemberContext, hasAdminAccess } from "@/lib/membership";
 import {
   generateSchemeRequestOutput,
   getSchemeRequestById,
-  getSchemeRequestForUser
+  getSchemeRequestForGuest,
+  getSchemeRequestForUser,
+  guestSchemeAccessCookieName
 } from "@/lib/scheme-bot";
 import { getTeacherDocumentKindLabel } from "@/lib/teacher-documents";
 
@@ -14,17 +16,17 @@ export async function POST(
 ) {
   const { id } = await context.params;
   const memberContext = await getCurrentMemberContext();
-
-  if (!memberContext.user) {
-    return NextResponse.redirect(
-      new URL(`/login?next=${encodeURIComponent(`/scheme-bot/${id}`)}`, request.url),
-      { status: 303 }
-    );
-  }
-
-  const schemeRequest = hasAdminAccess(memberContext.profile)
-    ? await getSchemeRequestById(id)
-    : await getSchemeRequestForUser(id, memberContext.user.id);
+  const ownedRequest = memberContext.user
+    ? hasAdminAccess(memberContext.profile)
+      ? await getSchemeRequestById(id)
+      : await getSchemeRequestForUser(id, memberContext.user.id)
+    : null;
+  const schemeRequest =
+    ownedRequest ??
+    (await getSchemeRequestForGuest(
+      id,
+      request.cookies.get(guestSchemeAccessCookieName(id))?.value ?? ""
+    ));
 
   if (!schemeRequest) {
     return NextResponse.redirect(
